@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theft — The Thinking Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 1.8rem 2rem 1.5rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .header .subtitle {
+    font-size: 0.82rem; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .stage { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+
+  /* progress dots */
+  .dots { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--border); cursor: pointer; border: none; padding: 0;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .dot:hover { transform: scale(1.25); }
+  .dot.active { background: var(--accent); transform: scale(1.25); }
+  .dot.done { background: var(--gold); }
+
+  /* card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    padding: 1.8rem 2rem;
+    min-height: 340px;
+  }
+  .phase {
+    display: inline-block;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em;
+    font-weight: 600; padding: 4px 12px; border-radius: 4px; margin-bottom: 0.9rem;
+  }
+  .phase.start { background: var(--gold-light); color: var(--gold); }
+  .phase.ar { background: var(--green-light); color: var(--green); }
+  .phase.mr { background: var(--accent-light); color: var(--accent); }
+  .phase.coin { background: var(--gold-light); color: var(--gold); }
+  .phase.conclude { background: #e3e6ee; color: var(--ink); }
+  .phase.apply { background: var(--accent); color: var(--parchment); }
+
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700; color: var(--ink);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .card h2 .qn { color: var(--accent); margin-right: 0.4rem; }
+
+  .card p { margin-bottom: 0.9rem; font-size: 1.02rem; }
+
+  .statute {
+    background: #faf8f4; border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem; margin: 0.6rem 0 1rem; border-radius: 0 4px 4px 0; font-size: 0.92rem;
+  }
+  .statute .lbl {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+    font-weight: 600; display: block; margin-bottom: 0.25rem;
+  }
+  .statute em { font-style: italic; }
+
+  .cases-lbl {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold);
+    font-weight: 600; margin: 0.9rem 0 0.4rem;
+  }
+  .case { font-size: 0.92rem; margin-bottom: 0.4rem; }
+  .case b { color: var(--ink); font-weight: 600; }
+  .case span { color: var(--muted); }
+
+  .trap {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    padding: 0.6rem 1rem; margin-top: 1rem; border-radius: 0 4px 4px 0; font-size: 0.9rem;
+  }
+  .trap .lbl {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    font-weight: 600; display: block; margin-bottom: 0.2rem;
+  }
+
+  .scenario {
+    background: #faf8f4; border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.7rem 1rem; margin-bottom: 0.7rem; font-size: 0.92rem;
+  }
+  .scenario b { color: var(--accent); }
+
+  /* controls */
+  .controls {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.4rem;
+  }
+  .btn {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--parchment); cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .counter { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  @media (max-width: 560px) {
+    .card { padding: 1.3rem 1.2rem; }
+    .card h2 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Theft — The Thinking Process</h1>
+  <div class="subtitle">Run these questions on any theft problem · Theft Act 1968</div>
+</div>
+
+<div class="stage">
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"></div>
+  <div class="controls">
+    <button class="btn ghost" id="prev">‹ Back</button>
+    <span class="counter" id="counter"></span>
+    <button class="btn" id="next">Next ›</button>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    phase: "Start here", pclass: "start",
+    title: "Start with the statute",
+    body: `
+      <div class="statute"><span class="lbl">s.1 Theft Act 1968</span>
+      "A person is guilty of theft if he <em>dishonestly appropriates property belonging to another with the intention of permanently depriving</em> the other of it."</div>
+      <p>Two moves before you analyse anything:</p>
+      <p>1. Identify <b>the property</b> in play.<br>2. Ask the orienting question: <b>stolen from whom?</b> Name the candidate victim(s).</p>
+      <p>Then walk <b>actus reus</b> first, then <b>mens rea</b>. Five elements in total — fail any one and there is no theft.</p>
+    `
+  },
+  {
+    phase: "Actus Reus · Q1", pclass: "ar",
+    qn: "1", title: "Is it property?",
+    body: `
+      <div class="statute"><span class="lbl">s.4</span>
+      "Property" includes money and all other property, real or personal, including <em>things in action</em> and other intangible property.</div>
+      <p>Covers money, personal property, things in action (e.g. a bank balance), and intangibles. Excludes most land, wild plants/creatures (unless taken commercially), and bodies/body parts.</p>
+      <div class="cases-lbl">Watch</div>
+      <div class="case"><b>Kelly</b> <span>— body material becomes property once skill or work is applied to it.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Detached items (e.g. hair) can <em>become</em> property once collected or worked on — don't reflexively say "not property".</div>
+    `
+  },
+  {
+    phase: "Actus Reus · Q2", pclass: "ar",
+    qn: "2", title: "Has D appropriated it?",
+    body: `
+      <div class="statute"><span class="lbl">s.3(1)</span>
+      "Any assumption by a person of the <em>rights of an owner</em> amounts to an appropriation" — including a later assumption after coming by it innocently.</div>
+      <p>Assuming <em>any one</em> right of an owner is enough: possess, sell, give away, use, destroy, pawn, lend, modify.</p>
+      <div class="cases-lbl">Key cases</div>
+      <div class="case"><b>Pitham &amp; Hehl</b> <span>— no need for a taking or even possession; offering to sell is an appropriation.</span></div>
+      <div class="case"><b>Morris</b> <span>— switching price labels; assuming one right suffices.</span></div>
+      <div class="case"><b>Lawrence → Gomez → Hinks</b> <span>— consent is irrelevant; even accepting a valid gift is an appropriation.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Appropriation is neutral and easily satisfied — don't overthink it. The real filtering happens later, at dishonesty.</div>
+    `
+  },
+  {
+    phase: "Actus Reus · Q3", pclass: "ar",
+    qn: "3", title: "Did it belong to another — at the moment of appropriation?",
+    body: `
+      <div class="statute"><span class="lbl">s.5(1)</span>
+      Belongs to any person having <em>possession or control</em>, or any <em>proprietary right or interest</em> (not one arising only from an agreement to transfer).</div>
+      <p>Wider than ownership. Ask: at the instant D appropriated, did anyone else have possession, control, or a proprietary interest?</p>
+      <div class="cases-lbl">Key cases &amp; sub-rules</div>
+      <div class="case"><b>Turner (No 2)</b> <span>— you can steal your own property if another has possession/control.</span></div>
+      <div class="case"><b>Hibbert</b> <span>— abandoned property may belong to whoever controls the land it's on.</span></div>
+      <div class="case"><b>s.5(3)</b> <span>— received under an obligation to deal with it a particular way (Davidge v Bunnett).</span></div>
+      <div class="case"><b>s.5(4)</b> <span>— got by mistake, obligation to restore (A-G's Ref (No 1 of 1983)).</span></div>
+      <div class="trap"><span class="lbl">Trap</span>An interest arising <em>only</em> from an agreement to transfer doesn't count. And if no one else has a better claim, D can't steal it.</div>
+    `
+  },
+  {
+    phase: "Mens Rea · Q4", pclass: "mr",
+    qn: "4", title: "Did D intend to permanently deprive?",
+    body: `
+      <div class="statute"><span class="lbl">s.6(1)</span>
+      Treated as IPD if D means to <em>treat the thing as his own to dispose of regardless of the other's rights</em>; borrowing counts only if equivalent to an outright taking.</div>
+      <p>Default rule: intend the owner never to get it back — pure borrowing isn't theft. This must exist <b>at the moment of appropriation</b>.</p>
+      <div class="cases-lbl">Key cases</div>
+      <div class="case"><b>Easom</b> <span>— conditional intent still counts (draft the charge as "articles unknown").</span></div>
+      <div class="case"><b>Velumyl</b> <span>— returning an equivalent of a fungible (money) is still IPD.</span></div>
+      <div class="case"><b>Lavender / Marshall</b> <span>— treating as own to dispose of (relocate / sell on) = deemed IPD.</span></div>
+      <div class="case"><b>Lloyd</b> <span>— borrowed and returned with value intact = NOT IPD.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Only reach for s.6 when the taking looks temporary. If D simply takes and keeps, s.1 alone is enough.</div>
+    `
+  },
+  {
+    phase: "Mens Rea · Q5", pclass: "mr",
+    qn: "5", title: "Was D dishonest?",
+    body: `
+      <div class="statute"><span class="lbl">s.2(1) — NOT dishonest if D believes:</span>
+      (a) a legal right to deprive; (b) the owner would consent if they knew; (c) the owner can't be found by reasonable steps. (s.2(2): willingness to pay doesn't save you.)</div>
+      <p>Two stages, in order:</p>
+      <p><b>Stage 1:</b> Does any s.2(1) belief apply? If yes → not dishonest. <b>Stop.</b><br>
+      <b>Stage 2:</b> If not, run <em>Ivey</em> — (i) D's actual belief about the facts, then (ii) was it dishonest by the standards of ordinary decent people (objective)?</p>
+      <div class="cases-lbl">Key cases</div>
+      <div class="case"><b>Ivey v Genting</b> / <b>Barton &amp; Booth</b> <span>— the current test; Ghosh's second (subjective) limb is dead.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>s.2 is a <em>priority gate</em> — check it before Ivey. If a s.2 belief applies, you never reach the objective test.</div>
+    `
+  },
+  {
+    phase: "Coincidence", pclass: "coin",
+    title: "Do the AR and MR coincide?",
+    body: `
+      <p>Dishonesty <b>and</b> the intention permanently to deprive must both exist <b>at the moment</b> D appropriates the property.</p>
+      <p>If D appropriated innocently and only later formed the guilty mind — or vice versa — the elements don't meet, and there's no theft of that act.</p>
+      <div class="cases-lbl">Compare</div>
+      <div class="case"><b>Corcoran v Whent</b> <span>— ate the food honestly; dishonest intent formed only later; elements never coincided.</span></div>
+      <div class="trap"><span class="lbl">Remember</span>This is your Topic 6 coincidence principle doing its job inside theft.</div>
+    `
+  },
+  {
+    phase: "Conclude", pclass: "conclude",
+    title: "Reach a finding on each element",
+    body: `
+      <p>State a conclusion on <b>every</b> element. If any one fails, there is no theft — then ask whether <b>another offence</b> fits (e.g. s.12 taking a conveyance).</p>
+      <div class="statute"><span class="lbl">Module tip — multi-part questions</span>
+      Each scenario is roughly equal difficulty, so give each <em>equal length and detail</em>. Keep actus reus and mens rea separate, and walk all five elements — even when the answer feels obvious.</div>
+      <div class="trap"><span class="lbl">Discipline</span>Don't collapse two elements into one paragraph. Clean separation earns the marks.</div>
+    `
+  },
+  {
+    phase: "Now apply it", pclass: "apply",
+    title: "Exam Question — Activity 1",
+    body: `
+      <p>Run all five questions on each of these. Equal detail for each; actus reus then mens rea; don't skip an element even when the answer seems plain. No answers here on purpose — that's your work.</p>
+      <div class="scenario"><b>Ken</b> — overpaid by £10 on payday; decides to donate it to a local children's charity.</div>
+      <div class="scenario"><b>Jayan</b> — borrows his girlfriend's iPad without telling her for a train journey; returns it three weeks later with the battery drained.</div>
+      <div class="scenario"><b>Chidi</b> — takes a £20 note from her husband's wallet without asking, intending to replace it on payday; spends it on a book; puts £20 back on Friday.</div>
+      <div class="scenario"><b>Emily</b> — takes earrings off the shelf intending to steal them, then changes her mind and puts them back before leaving.</div>
+      <div class="trap"><span class="lbl">Then</span>Draft your answers and bring them back for directional feedback — compare against where each of these five questions tips.</div>
+    `
+  }
+];
+
+let current = 0;
+const cardEl = document.getElementById('card');
+const dotsEl = document.getElementById('dots');
+const counterEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+function buildDots() {
+  dotsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1));
+    b.addEventListener('click', () => { current = i; render(); });
+    dotsEl.appendChild(b);
+  });
+}
+
+function render() {
+  const s = steps[current];
+  cardEl.innerHTML =
+    '<span class="phase ' + s.pclass + '">' + s.phase + '</span>' +
+    '<h2>' + (s.qn ? '<span class="qn">Q' + s.qn + '.</span>' : '') + s.title + '</h2>' +
+    s.body;
+  // dots
+  Array.from(dotsEl.children).forEach((d, i) => {
+    d.className = 'dot' + (i === current ? ' active' : (i < current ? ' done' : ''));
+  });
+  counterEl.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === steps.length - 1;
+  cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+prevBtn.addEventListener('click', () => { if (current > 0) { current--; render(); } });
+nextBtn.addEventListener('click', () => { if (current < steps.length - 1) { current++; render(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' && current < steps.length - 1) { current++; render(); }
+  if (e.key === 'ArrowLeft' && current > 0) { current--; render(); }
+});
+
+buildDots();
+render();
+</script>
+
+</body>
+</html>

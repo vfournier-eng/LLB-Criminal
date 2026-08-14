@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intention Permanently to Deprive — Decision Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 2.6rem 2rem 2.2rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.3rem;
+  }
+  .header .subtitle {
+    font-size: 0.9rem; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .intro {
+    max-width: 680px; margin: 1.8rem auto 0.5rem; padding: 0 1.5rem;
+    text-align: center; color: var(--muted); font-size: 1rem;
+  }
+
+  .tree {
+    max-width: 680px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  /* decision node */
+  .decision {
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 8px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .q-text { font-size: 1.02rem; font-weight: 400; }
+  .q-text em { color: #f5d98a; font-style: normal; font-weight: 600; }
+
+  /* yes branch row */
+  .yes-branch {
+    display: flex;
+    align-items: stretch;
+    gap: 0.7rem;
+    margin: 0.6rem 0 0 1.5rem;
+  }
+  .branch-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    align-self: center;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .branch-label.yes { color: var(--accent); }
+
+  .outcome {
+    flex: 1;
+    border-radius: 7px;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.92rem;
+  }
+  .outcome .o-head {
+    font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+  }
+  .outcome .cases { color: var(--muted); font-size: 0.86rem; }
+
+  .caught {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+  }
+  .caught .o-head { color: var(--accent); }
+
+  .free {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+  }
+  .free .o-head { color: var(--green); }
+
+  /* no connector */
+  .no-conn {
+    text-align: center;
+    margin: 0.5rem 0;
+    color: var(--muted);
+  }
+  .no-conn .lbl {
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .no-conn .arrow {
+    font-size: 1.3rem; line-height: 1; display: block; margin-top: 0.1rem; color: var(--border);
+  }
+
+  /* footnote callout */
+  .footnote {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 0.8rem 1.1rem;
+    margin: 0.6rem 0 0 1.5rem;
+    font-size: 0.88rem;
+  }
+  .footnote .f-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); font-weight: 600; display: block; margin-bottom: 0.35rem;
+  }
+  .footnote ul { margin: 0; padding-left: 1.1rem; }
+  .footnote li { margin-bottom: 0.3rem; }
+  .footnote li:last-child { margin-bottom: 0; }
+  .footnote em { font-weight: 600; font-style: italic; color: var(--ink); }
+
+  /* terminal not-ipd */
+  .terminal {
+    margin-top: 0.3rem;
+  }
+
+  /* s.6(2) aside */
+  .aside {
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .aside-box {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .aside-box strong { color: var(--accent); }
+
+  .footer {
+    text-align: center; padding: 1.5rem; font-size: 0.8rem; color: var(--muted);
+    border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto;
+  }
+
+  @media (max-width: 560px) {
+    .header h1 { font-size: 1.55rem; }
+    .yes-branch { flex-direction: column; gap: 0.3rem; margin-left: 0.8rem; }
+    .footnote { margin-left: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Intention Permanently to Deprive</h1>
+  <div class="subtitle">Decision Tree · Theft Act 1968, ss.1 &amp; 6</div>
+</div>
+
+<p class="intro">
+  Work top to bottom. A red box means the element is made out (D is on the hook for IPD); the green box means it isn't. Most cases settle at the very first question — s.6 only matters when the taking looks temporary.
+</p>
+
+<div class="tree">
+
+  <!-- Q1 -->
+  <div class="decision">
+    <span class="q-badge">Q1</span>
+    <span class="q-text">Did D intend the owner to lose the property <em>permanently</em> — never to get it back?</span>
+  </div>
+
+  <div class="yes-branch">
+    <span class="branch-label yes">If&nbsp;yes&nbsp;→</span>
+    <div class="outcome caught">
+      <div class="o-head">✓ IPD established</div>
+      <div class="cases">The default route — ordinary theft. No need for s.6 at all.</div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span class="f-label">Two "no" arguments that still count as YES</span>
+    <ul>
+      <li><em>Conditional intent</em> — meaning to take only if it turns out worth taking (<em>Easom</em>) still counts. Just draft the charge as "the contents, articles unknown," not as named items.</li>
+      <li><em>Returning an equivalent</em> — paying back the same <em>sum</em> of money (<em>Velumyl</em>) is still IPD, because you can't return the exact notes. Better defence there is "not dishonest."</li>
+    </ul>
+  </div>
+
+  <div class="no-conn">
+    <span class="lbl">If no / only temporary</span>
+    <span class="arrow">▼</span>
+  </div>
+
+  <!-- Q2 -->
+  <div class="decision">
+    <span class="q-badge">Q2</span>
+    <span class="q-text">Did D treat it as <em>his own to dispose of</em>, regardless of the owner's rights — sell it on, ransom it, relocate it, deal with it as his to get rid of?</span>
+  </div>
+
+  <div class="yes-branch">
+    <span class="branch-label yes">If&nbsp;yes&nbsp;→</span>
+    <div class="outcome caught">
+      <div class="o-head">✓ Deemed IPD — s.6(1)</div>
+      <div class="cases"><em>Lavender</em> (relocated council doors) · <em>Marshall, Coombes &amp; Eren</em> (re-sold Tube tickets) · ransoming property back to its owner.</div>
+    </div>
+  </div>
+
+  <div class="no-conn">
+    <span class="lbl">If no — he only borrowed it</span>
+    <span class="arrow">▼</span>
+  </div>
+
+  <!-- Q3 -->
+  <div class="decision">
+    <span class="q-badge">Q3</span>
+    <span class="q-text">Is it returned with <em>all</em> its "goodness, virtue and practical value" gone? <span style="opacity:0.7;font-size:0.9rem;">(the Lloyd test — borrowing equivalent to an outright taking)</span></span>
+  </div>
+
+  <div class="yes-branch">
+    <span class="branch-label yes">If&nbsp;yes&nbsp;→</span>
+    <div class="outcome caught">
+      <div class="o-head">✓ Deemed IPD — s.6(1)</div>
+      <div class="cases">Value exhausted before return, e.g. handing back a match ticket after the match.</div>
+    </div>
+  </div>
+
+  <div class="no-conn">
+    <span class="lbl">If no — value still intact</span>
+    <span class="arrow">▼</span>
+  </div>
+
+  <!-- terminal -->
+  <div class="terminal">
+    <div class="outcome free">
+      <div class="o-head">✗ No IPD — not theft on this element</div>
+      <div class="cases"><em>Lloyd</em> (films borrowed, copied, returned intact). Mere borrowing — however dishonest or damaging — is not enough.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="aside">
+  <div class="aside-box">
+    <strong>s.6(2)</strong> — a separate deeming provision off to one side: <em>pawning property that isn't yours</em> (parting with it under a condition you may not be able to perform, i.e. redeeming it) is also treated as an intention permanently to deprive.
+  </div>
+</div>
+
+<div class="footer">
+  Topic 12 · Theft Act 1968, intention permanently to deprive. Companion to the Topic 12 study guide. Verify citations against Wilson &amp; Lammasniemi and Blackstone's Statutes before exam use.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homicide &amp; Offences Against the Person — Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --murder: #8b2332;
+    --murder-light: #f2e3e6;
+    --vol: #b8860b;
+    --vol-light: #f5ecd7;
+    --invol: #8a5a2b;
+    --invol-light: #f3e9dc;
+    --nonfatal: #2e5f7e;
+    --nonfatal-light: #e3ecf2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--parchment); color: var(--ink); line-height: 1.7; font-weight: 300; }
+
+  .header { background: var(--ink); color: var(--parchment); padding: 3.5rem 2rem 3rem; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top:0;left:0;right:0;bottom:0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px); }
+  .header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.5rem; position: relative; }
+  .header .subtitle { font-size: 1rem; font-weight: 300; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase; position: relative; }
+
+  .intro { max-width: 740px; margin: 2.5rem auto 1rem; padding: 0 2rem; font-size: 1.05rem; color: var(--muted); text-align: center; }
+  .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section-heading { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--ink); margin: 2.6rem 0 0.3rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+  .section-intro { font-size: 0.95rem; color: var(--muted); margin: 0.7rem 0 1.4rem; font-style: italic; }
+
+  /* Decision tree */
+  .tree-wrap { overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  .tree { min-width: 620px; }
+  .t-node { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1.2rem; margin: 0 auto; max-width: 560px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); font-weight: 600; font-size: 0.95rem; }
+  .t-node .qn { font-family: 'Cormorant Garamond', serif; color: var(--gold); font-weight: 700; margin-right: 0.4rem; }
+  .connector { width: 2px; height: 1.2rem; background: var(--border); margin: 0 auto; }
+  .row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0; }
+  .yes-label { font-size: 0.74rem; font-weight: 600; color: var(--invol); text-transform: uppercase; letter-spacing: 0.08em; }
+  .no-label { font-size: 0.74rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+  .t-result { border-radius: 8px; padding: 0.6rem 1rem; color: #fff; font-weight: 600; font-size: 0.9rem; display: inline-block; }
+  .res-murder { background: var(--murder); }
+  .res-vol { background: var(--vol); }
+  .res-invol { background: var(--invol); }
+
+  /* Offence cards */
+  .ocard { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1.3rem; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .ocard-head { padding: 0.9rem 1.5rem; color: #fff; display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+  .ocard-head.murder { background: var(--murder); }
+  .ocard-head.vol { background: var(--vol); }
+  .ocard-head.invol { background: var(--invol); }
+  .ocard-head.nonfatal { background: var(--nonfatal); }
+  .ocard-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; }
+  .ocard-stat { font-size: 0.8rem; opacity: 0.9; margin-left: auto; }
+  .ocard-body { padding: 1.1rem 1.5rem; }
+  .ar-mr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.8rem; }
+  .ar-mr .amblock .am-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--gold); margin-bottom: 0.25rem; }
+  .ar-mr .amblock .am-text { font-size: 0.9rem; line-height: 1.55; }
+  .ocard-cases { font-size: 0.85rem; color: var(--muted); font-style: italic; border-top: 1px solid var(--border); padding-top: 0.7rem; }
+  .ocard-cases b { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  /* sub-routes within a card */
+  .subroute { background: #faf8f4; border-left: 3px solid var(--gold); border-radius: 0 5px 5px 0; padding: 0.7rem 1rem; margin-bottom: 0.7rem; }
+  .subroute .sr-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .subroute .sr-text { font-size: 0.88rem; line-height: 1.55; }
+  .subroute .sr-cases { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-top: 0.3rem; }
+  .subroute .sr-cases b { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  /* bridge note */
+  .bridge { background: var(--ink); color: var(--parchment); border-radius: 8px; padding: 1.3rem 1.6rem; margin: 1.5rem 0; }
+  .bridge h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.7rem; opacity: 0.9; }
+  .bridge p { font-size: 0.92rem; opacity: 0.88; }
+  .bridge strong { color: #e8c97a; font-weight: 600; }
+
+  /* Non-fatal ladder */
+  .ladder-note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-bottom: 1rem; font-style: italic; }
+  .rung-meta { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  .rung-sev { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px; }
+
+  .footer { text-align: center; padding: 2rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 740px; margin: 2rem auto 0; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .ar-mr { grid-template-columns: 1fr; gap: 0.6rem; }
+    .ocard-head, .ocard-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Homicide &amp; Offences Against the Person</h1>
+  <div class="subtitle">The Structure of Killings and Harms</div>
+</div>
+
+<p class="intro">
+  Two ladders. The <em>homicide</em> ladder runs from murder down through manslaughter; the <em>non-fatal</em> ladder runs from assault up to wounding with intent. They meet at one point: an intent to cause grievous bodily harm is enough for murder if the victim dies.
+</p>
+
+<div class="container">
+
+  <!-- HOMICIDE DECISION TREE -->
+  <div class="section-heading">Which homicide offence? — the decision tree</div>
+  <p class="section-intro">This is the cleanest way to fix the voluntary/involuntary split: voluntary manslaughter is murder reduced by a partial defence; involuntary manslaughter never had murder's mens rea at all.</p>
+
+  <div class="tree-wrap">
+    <div class="tree">
+      <div class="t-node"><span class="qn">1</span>Is there an unlawful killing of a human being? (actus reus of homicide)</div>
+      <div class="connector"></div>
+      <div class="t-node"><span class="qn">2</span>Did D have <em>malice aforethought</em> — intent to kill OR intent to cause GBH?</div>
+      <div class="connector"></div>
+      <div class="row">
+        <span class="yes-label">Yes ↓</span>
+        <span class="no-label">&nbsp;&nbsp;&nbsp;&nbsp;No → (skip to Q4)</span>
+      </div>
+      <div class="t-node"><span class="qn">3</span>Does a partial defence apply — loss of control, diminished responsibility, or suicide pact?</div>
+      <div class="connector"></div>
+      <div class="row" style="gap:1.5rem;">
+        <span><span class="no-label">No →</span> <span class="t-result res-murder">Murder</span></span>
+        <span><span class="yes-label">Yes →</span> <span class="t-result res-vol">Voluntary manslaughter</span></span>
+      </div>
+      <div class="connector"></div>
+      <div class="t-node"><span class="qn">4</span>No malice aforethought — but was death caused by an unlawful dangerous act, or by gross negligence?</div>
+      <div class="connector"></div>
+      <div class="row">
+        <span class="yes-label">Either →</span>
+        <span class="t-result res-invol">Involuntary manslaughter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MURDER -->
+  <div class="ocard">
+    <div class="ocard-head murder">
+      <span class="ocard-name">Murder</span>
+      <span class="ocard-stat">Common law · mandatory life</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock">
+          <div class="am-label">Actus reus</div>
+          <div class="am-text">Unlawful killing of a human being, under the King's peace, with causation in fact and law.</div>
+        </div>
+        <div class="amblock">
+          <div class="am-label">Mens rea</div>
+          <div class="am-text">Malice aforethought = intention to kill <em>or</em> intention to cause GBH. Oblique intent: virtual certainty of death/GBH which D appreciated.</div>
+        </div>
+      </div>
+      <div class="ocard-cases"><b>Key cases:</b> Vickers (GBH rule); Cunningham [1982] (confirmed GBH intent suffices); Woollin (oblique intent — virtual certainty); Coke's classic definition.</div>
+    </div>
+  </div>
+
+  <!-- VOLUNTARY MANSLAUGHTER -->
+  <div class="ocard">
+    <div class="ocard-head vol">
+      <span class="ocard-name">Voluntary manslaughter</span>
+      <span class="ocard-stat">Murder + a partial defence</span>
+    </div>
+    <div class="ocard-body">
+      <p style="font-size:0.9rem; margin-bottom:0.9rem;">D <strong>had the mens rea for murder</strong>, but a partial defence reduces liability to manslaughter. The burden for these is on the defence (balance of probabilities).</p>
+
+      <div class="subroute">
+        <div class="sr-name">Loss of control — ss.54–55 Coroners and Justice Act 2009</div>
+        <div class="sr-text">Three requirements: (1) D lost self-control (need not be sudden); (2) a <em>qualifying trigger</em> — fear of serious violence (s.55(3)) and/or things done/said of an extremely grave character giving a justifiable sense of being seriously wronged (s.55(4)); (3) a person of D's sex and age with normal tolerance and self-restraint might have reacted similarly. Sexual infidelity is excluded as a trigger (s.55(6)(c)).</div>
+        <div class="sr-cases"><b>Cases:</b> replaced the old provocation defence; Clinton [2012] (infidelity may still be relevant context).</div>
+      </div>
+
+      <div class="subroute">
+        <div class="sr-name">Diminished responsibility — s.2 Homicide Act 1957 (as amended by s.52 CJA 2009)</div>
+        <div class="sr-text">An abnormality of mental functioning (1) arising from a recognised medical condition, that (2) substantially impaired D's ability to understand the nature of the conduct, form a rational judgment, or exercise self-control, and (3) provides an explanation for the killing.</div>
+        <div class="sr-cases"><b>Cases:</b> Byrne [1960]; Golds [2016] ("substantial" = important/weighty, more than trivial, not necessarily total).</div>
+      </div>
+
+      <div class="subroute" style="margin-bottom:0;">
+        <div class="sr-name">Suicide pact — s.4 Homicide Act 1957</div>
+        <div class="sr-text">D killed in pursuance of a genuine suicide pact, intending to die too.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVOLUNTARY MANSLAUGHTER -->
+  <div class="ocard">
+    <div class="ocard-head invol">
+      <span class="ocard-name">Involuntary manslaughter</span>
+      <span class="ocard-stat">Unlawful killing, no malice aforethought</span>
+    </div>
+    <div class="ocard-body">
+      <p style="font-size:0.9rem; margin-bottom:0.9rem;">D <strong>never had the mens rea for murder</strong>. Two main routes:</p>
+
+      <div class="subroute">
+        <div class="sr-name">Unlawful act (constructive) manslaughter</div>
+        <div class="sr-text">(1) An <em>unlawful act</em> — must be a crime, not a mere civil wrong, and not an omission; (2) <em>dangerous</em> — a sober, reasonable person would foresee the risk of <em>some</em> harm (objective); (3) the act <em>caused</em> death. D need not foresee any harm, and the act need not be aimed at the victim.</div>
+        <div class="sr-cases"><b>Cases:</b> Church [1966] (dangerousness test); DPP v Newbury &amp; Jones [1977] (objective, no need to foresee harm); Larkin; Goodfellow; Lowe (omission insufficient).</div>
+      </div>
+
+      <div class="subroute" style="margin-bottom:0;">
+        <div class="sr-name">Gross negligence manslaughter</div>
+        <div class="sr-text">(1) A <em>duty of care</em>; (2) <em>breach</em> of that duty; (3) the breach <em>caused</em> death; (4) a serious and obvious <em>risk of death</em> (not merely injury); (5) the negligence was <em>gross</em> — so bad as to be criminal.</div>
+        <div class="sr-cases"><b>Cases:</b> Adomako [1995] (the test); Misra [2004] (risk must be of death); Rose [2017] (risk judged at time of breach, not with hindsight); Broughton [2020] (causation — death must have been realistically avoidable).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIDGE -->
+  <div class="bridge">
+    <h3>Where the two ladders meet</h3>
+    <p>Murder's mens rea includes an <strong>intention to cause GBH</strong> — not just intent to kill. So a defendant who commits <strong>s.18 (wounding with intent to cause GBH)</strong> already has murder's mens rea. If the victim dies from that injury, the offence becomes <strong>murder</strong>, not manslaughter. This is exactly the incoherence behind the duress problem: the <em>same</em> intentional GBH is s.18 if the victim lives and murder if they die — and duress is available for the former but barred from the latter.</p>
+  </div>
+
+  <!-- NON-FATAL LADDER -->
+  <div class="section-heading">The non-fatal ladder — assault to s.18</div>
+  <p class="ladder-note">Listed from least to most serious. Note the jump in mens rea at s.18.</p>
+
+  <div class="ocard">
+    <div class="ocard-head nonfatal">
+      <span class="ocard-name">Common assault</span>
+      <span class="rung-sev">Rung 1 — least serious</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock"><div class="am-label">Actus reus</div><div class="am-text">Causing V to apprehend immediate unlawful personal violence. Words alone can suffice; no touching needed.</div></div>
+        <div class="amblock"><div class="am-label">Mens rea</div><div class="am-text">Intention or recklessness as to causing that apprehension. <strong>Basic intent.</strong></div></div>
+      </div>
+      <div class="ocard-cases"><b>Cases:</b> Venna (recklessness); Ireland (silent calls); Constanza (letters); Smith v Chief Superintendent (immediacy).</div>
+    </div>
+  </div>
+
+  <div class="ocard">
+    <div class="ocard-head nonfatal">
+      <span class="ocard-name">Battery</span>
+      <span class="rung-sev">Rung 2</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock"><div class="am-label">Actus reus</div><div class="am-text">Infliction of unlawful force on another — any unlawful physical contact, however slight.</div></div>
+        <div class="amblock"><div class="am-label">Mens rea</div><div class="am-text">Intention or recklessness as to the application of unlawful force. <strong>Basic intent.</strong></div></div>
+      </div>
+      <div class="ocard-cases"><b>Cases:</b> Collins v Wilcock (any unlawful touching); Haystead (indirect force).</div>
+    </div>
+  </div>
+
+  <div class="ocard">
+    <div class="ocard-head nonfatal">
+      <span class="ocard-name">s.47 — Assault occasioning ABH</span>
+      <span class="rung-sev">Rung 3 · OAPA 1861</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock"><div class="am-label">Actus reus</div><div class="am-text">An assault or battery that <em>occasions</em> actual bodily harm — harm more than merely transient and trifling. Includes recognised psychiatric injury.</div></div>
+        <div class="amblock"><div class="am-label">Mens rea</div><div class="am-text">Only the mens rea for the assault or battery. <strong>No need to foresee the ABH.</strong> Basic intent.</div></div>
+      </div>
+      <div class="ocard-cases"><b>Cases:</b> Miller / Donovan (ABH meaning); Chan-Fook (psychiatric harm); Roberts &amp; Savage [1992] (no MR needed for the harm).</div>
+    </div>
+  </div>
+
+  <div class="ocard">
+    <div class="ocard-head nonfatal">
+      <span class="ocard-name">s.20 — Malicious wounding / inflicting GBH</span>
+      <span class="rung-sev">Rung 4 · OAPA 1861</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock"><div class="am-label">Actus reus</div><div class="am-text">Unlawfully <em>wound</em> (break in both layers of skin) or <em>inflict GBH</em> (really serious harm).</div></div>
+        <div class="amblock"><div class="am-label">Mens rea</div><div class="am-text">"Maliciously" = intention or recklessness as to <em>some</em> harm — D need not foresee serious harm. <strong>Basic intent.</strong></div></div>
+      </div>
+      <div class="ocard-cases"><b>Cases:</b> JCC v Eisenhower (wound = both skin layers); DPP v Smith / Saunders (GBH meaning); Mowatt &amp; Parmenter [1992] (foresight of some harm suffices).</div>
+    </div>
+  </div>
+
+  <div class="ocard">
+    <div class="ocard-head nonfatal">
+      <span class="ocard-name">s.18 — Wounding / GBH with intent</span>
+      <span class="rung-sev">Rung 5 — most serious</span>
+    </div>
+    <div class="ocard-body">
+      <div class="ar-mr">
+        <div class="amblock"><div class="am-label">Actus reus</div><div class="am-text">Unlawfully wound or cause GBH (same physical harm as s.20).</div></div>
+        <div class="amblock"><div class="am-label">Mens rea</div><div class="am-text"><strong>Specific intent</strong> — intent to cause GBH (intent merely to wound is not enough), OR intent to resist/prevent lawful arrest plus intent/recklessness as to some harm.</div></div>
+      </div>
+      <div class="ocard-cases"><b>Cases:</b> Taylor (intent to wound insufficient — must intend GBH); Belfon. <b>Note:</b> the only difference from s.20 is the mens rea — s.18 demands intent to cause GBH, which is also murder's mens rea (see the bridge above).</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  LA1010 Criminal Law — Homicide and non-fatal offences against the person. A study aid, not legal advice.
+</div>
+
+</body>
+</html>

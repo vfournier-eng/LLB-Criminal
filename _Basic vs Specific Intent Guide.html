@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specific vs Basic Intent — Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --specific: #6b4a7e;
+    --specific-light: #f0e8f3;
+    --basic: #2e5f7e;
+    --basic-light: #e3ecf2;
+    --orphan: #8b2332;
+    --orphan-light: #f2e3e6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink); color: var(--parchment);
+    padding: 3.5rem 2rem 3rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; top:0;left:0;right:0;bottom:0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px);
+  }
+  .header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.5rem; position: relative; }
+  .header .subtitle { font-size: 1rem; font-weight: 300; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase; position: relative; }
+
+  .intro { max-width: 740px; margin: 2.5rem auto 1rem; padding: 0 2rem; font-size: 1.05rem; color: var(--muted); text-align: center; }
+  .container { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--ink);
+    margin: 2.5rem 0 0.3rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border);
+  }
+  .section-intro { font-size: 0.95rem; color: var(--muted); margin: 0.7rem 0 1.4rem; font-style: italic; }
+
+  /* The single test */
+  .testbox {
+    background: var(--ink); color: var(--parchment); border-radius: 10px;
+    padding: 1.8rem 2rem; margin-bottom: 1.5rem; text-align: center;
+  }
+  .testbox .test-q {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 1.3rem; line-height: 1.3;
+  }
+  .test-arms { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .test-arm { flex: 1; min-width: 220px; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 1rem 1.2rem; }
+  .test-arm .arm-ans { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 0.4rem; }
+  .test-arm.yes { border-left: 3px solid #6ab0d4; }
+  .test-arm.no { border-left: 3px solid #c5a3d8; }
+  .test-arm .arm-result { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .test-arm.yes .arm-result { color: #9fcce4; }
+  .test-arm.no .arm-result { color: #d4b8e4; }
+  .test-arm .arm-desc { font-size: 0.85rem; opacity: 0.85; }
+
+  /* Two-column classification */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
+  .col {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .col-head { padding: 1rem 1.3rem; color: #fff; }
+  .col-head.specific { background: var(--specific); }
+  .col-head.basic { background: var(--basic); }
+  .col-head .ch-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; }
+  .col-head .ch-sub { font-size: 0.82rem; opacity: 0.9; }
+  .col-list { padding: 0.8rem 1.3rem 1.1rem; }
+  .crime { padding: 0.5rem 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem; }
+  .crime:last-child { border-bottom: none; }
+  .crime .cr-name { font-weight: 600; }
+  .crime .cr-note { font-size: 0.82rem; color: var(--muted); }
+  .crime.quiz .cr-name::after {
+    content: "quiz"; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em;
+    background: var(--gold-light); color: var(--gold); padding: 1px 6px; border-radius: 3px; margin-left: 0.5rem; vertical-align: middle; font-weight: 600;
+  }
+
+  /* Fallback pairs */
+  .pairs { margin-bottom: 1rem; }
+  .pair {
+    display: flex; align-items: stretch; gap: 0; margin-bottom: 0.9rem; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .pair-side { padding: 0.9rem 1.1rem; flex: 1; }
+  .pair-side .ps-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.2rem; }
+  .pair-side .ps-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; }
+  .pair-side.spec { background: var(--specific-light); }
+  .pair-side.spec .ps-label { color: var(--specific); }
+  .pair-side.bas { background: var(--basic-light); }
+  .pair-side.bas .ps-label { color: var(--basic); }
+  .pair-side.empty { background: var(--orphan-light); }
+  .pair-side.empty .ps-label { color: var(--orphan); }
+  .pair-side.empty .ps-name { color: var(--orphan); }
+  .pair-arrow {
+    display: flex; align-items: center; justify-content: center; padding: 0 0.8rem; background: var(--card-bg);
+    font-size: 1.3rem; color: var(--gold); font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Intoxication consequence */
+  .consq { background: var(--gold-light); border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0; padding: 1.1rem 1.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
+  .consq strong { font-weight: 600; color: var(--ink); }
+
+  /* Self-test */
+  .selftest { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.5rem; }
+  .st-card {
+    border: 1px solid var(--border); border-radius: 7px; padding: 0.7rem 0.9rem; cursor: pointer; background: #faf8f4;
+    transition: all 0.18s ease; user-select: none;
+  }
+  .st-card:hover { border-color: var(--gold); }
+  .st-name { font-weight: 600; font-size: 0.92rem; }
+  .st-answer { font-size: 0.78rem; margin-top: 0.3rem; font-weight: 600; visibility: hidden; }
+  .st-card.revealed .st-answer { visibility: visible; }
+  .st-card.revealed.spec { background: var(--specific-light); border-color: var(--specific); }
+  .st-card.revealed.spec .st-answer { color: var(--specific); }
+  .st-card.revealed.bas { background: var(--basic-light); border-color: var(--basic); }
+  .st-card.revealed.bas .st-answer { color: var(--basic); }
+  .st-controls { margin-top: 1rem; display: flex; gap: 0.6rem; }
+  .btn {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem;
+    border-radius: 6px; cursor: pointer; border: 1px solid var(--border); background: var(--card-bg); color: var(--ink); transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--gold-light); border-color: var(--gold); }
+
+  .footer { text-align: center; padding: 2rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 740px; margin: 2rem auto 0; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.6rem; }
+    .cols { grid-template-columns: 1fr; }
+    .testbox .test-q { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Specific vs Basic Intent</h1>
+  <div class="subtitle">The Classification That Drives Intoxication</div>
+</div>
+
+<p class="intro">
+  Why this matters: voluntary intoxication can negate mens rea for a <em>specific</em> intent crime (Beard), but never for a <em>basic</em> intent crime (Majewski) — because getting drunk is itself the recklessness that basic intent requires. So classifying the offence is step one for any intoxicated defendant.
+</p>
+
+<div class="container">
+
+  <!-- THE ONE TEST -->
+  <div class="section-heading">The one question that sorts them</div>
+  <div class="testbox">
+    <div class="test-q">"Can this crime be committed <em>recklessly</em>?"</div>
+    <div class="test-arms">
+      <div class="test-arm no">
+        <div class="arm-ans">If No — intention is required</div>
+        <div class="arm-result">Specific intent</div>
+        <div class="arm-desc">It can only be done on purpose. Recklessness will not do.</div>
+      </div>
+      <div class="test-arm yes">
+        <div class="arm-ans">If Yes — recklessness suffices</div>
+        <div class="arm-result">Basic intent</div>
+        <div class="arm-desc">No special intent beyond the act is needed; recklessness is enough.</div>
+      </div>
+    </div>
+  </div>
+  <p class="section-intro" style="margin-top:0;">Anchor the test on the word <strong>recklessly</strong>, not "without specific intent" — otherwise it goes circular. "Can I do this recklessly?" is a concrete question you can answer about any offence.</p>
+
+  <!-- TWO COLUMN CLASSIFICATION -->
+  <div class="section-heading">The classification</div>
+  <p class="section-intro">Crimes marked "quiz" appeared in your Topic 10 quiz.</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-head specific">
+        <div class="ch-title">Specific intent</div>
+        <div class="ch-sub">Intention required — intoxication may negate (Beard)</div>
+      </div>
+      <div class="col-list">
+        <div class="crime quiz"><span class="cr-name">Murder</span><div class="cr-note">Intent to kill or cause GBH</div></div>
+        <div class="crime quiz"><span class="cr-name">Attempted murder</span><div class="cr-note">Intent to kill only — GBH intent won't do for the attempt</div></div>
+        <div class="crime quiz"><span class="cr-name">s.18 — wounding / GBH with intent</span><div class="cr-note">"With intent" is built into the offence</div></div>
+        <div class="crime quiz"><span class="cr-name">Theft</span><div class="cr-note">Intent to permanently deprive — no reckless theft</div></div>
+        <div class="crime"><span class="cr-name">Robbery</span><div class="cr-note">Theft + force — built on theft's intent</div></div>
+        <div class="crime"><span class="cr-name">Burglary</span><div class="cr-note">Entry with intent (to steal, inflict GBH, etc.)</div></div>
+        <div class="crime"><span class="cr-name">All attempts</span><div class="cr-note">Attempt requires intent by definition</div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="col-head basic">
+        <div class="ch-title">Basic intent</div>
+        <div class="ch-sub">Can be reckless — voluntary intoxication is no defence (Majewski)</div>
+      </div>
+      <div class="col-list">
+        <div class="crime quiz"><span class="cr-name">Assault</span><div class="cr-note">Recklessness suffices (Venna)</div></div>
+        <div class="crime"><span class="cr-name">Battery</span><div class="cr-note">Recklessness suffices</div></div>
+        <div class="crime"><span class="cr-name">s.47 — ABH</span><div class="cr-note">No extra mens rea for the harm (Roberts) — basic</div></div>
+        <div class="crime quiz"><span class="cr-name">s.20 — malicious wounding / GBH</span><div class="cr-note">"Maliciously" = intent OR recklessness</div></div>
+        <div class="crime"><span class="cr-name">Manslaughter</span><div class="cr-note">The basic-intent fallback from murder</div></div>
+        <div class="crime quiz"><span class="cr-name">Criminal damage</span><div class="cr-note">Can be committed recklessly (s.1(1))</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FALLBACK PAIRS -->
+  <div class="section-heading">The fallback pairs — and the orphan</div>
+  <p class="section-intro">Most specific intent crimes have a basic-intent "safety net" so the drunk defendant who escapes the specific crime is still caught (the Majewski rationale). Theft has none.</p>
+
+  <div class="pairs">
+    <div class="pair">
+      <div class="pair-side spec"><div class="ps-label">Specific</div><div class="ps-name">Murder</div></div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-side bas"><div class="ps-label">Falls back to (basic)</div><div class="ps-name">Manslaughter</div></div>
+    </div>
+    <div class="pair">
+      <div class="pair-side spec"><div class="ps-label">Specific</div><div class="ps-name">s.18 — wounding with intent</div></div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-side bas"><div class="ps-label">Falls back to (basic)</div><div class="ps-name">s.20 — malicious wounding</div></div>
+    </div>
+    <div class="pair">
+      <div class="pair-side spec"><div class="ps-label">Specific</div><div class="ps-name">Theft</div></div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-side empty"><div class="ps-label">Falls back to</div><div class="ps-name">Nothing — total acquittal</div></div>
+    </div>
+  </div>
+
+  <div class="consq">
+    <strong>The significance of theft's empty box:</strong> there is no "reckless theft" and no lesser reckless property offence. So if voluntary intoxication genuinely negates the intent to permanently deprive, the defendant walks free entirely — the Majewski protective logic breaks down. That is why theft is <em>the</em> answer to "which specific intent crime has no basic intent counterpart." The same orphan feature applies to <strong>robbery, burglary, fraud</strong> and to <strong>attempts</strong> — all built on intent with no reckless version.
+  </div>
+
+  <!-- SELF TEST -->
+  <div class="section-heading">Test yourself</div>
+  <p class="section-intro">Decide the category in your head, then tap to reveal.</p>
+  <div class="selftest">
+    <div class="st-grid" id="st-grid"></div>
+    <div class="st-controls">
+      <button class="btn" onclick="revealAll()">Reveal all</button>
+      <button class="btn" onclick="hideAll()">Hide all</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  LA1010 Criminal Law, Topic 10 — Intoxication. A study aid, not legal advice.
+</div>
+
+<script>
+  const crimes = [
+    { name: "Murder", cat: "spec" },
+    { name: "Manslaughter", cat: "bas" },
+    { name: "Attempted murder", cat: "spec" },
+    { name: "Assault", cat: "bas" },
+    { name: "Battery", cat: "bas" },
+    { name: "s.47 ABH", cat: "bas" },
+    { name: "s.20 malicious wounding", cat: "bas" },
+    { name: "s.18 GBH with intent", cat: "spec" },
+    { name: "Theft", cat: "spec" },
+    { name: "Robbery", cat: "spec" },
+    { name: "Burglary", cat: "spec" },
+    { name: "Criminal damage", cat: "bas" },
+    { name: "Fraud", cat: "spec" }
+  ];
+  const labels = { spec: "Specific intent", bas: "Basic intent" };
+
+  const grid = document.getElementById("st-grid");
+  crimes.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "st-card";
+    card.innerHTML = `<div class="st-name">${c.name}</div><div class="st-answer">${labels[c.cat]}</div>`;
+    card.onclick = () => {
+      if (card.classList.contains("revealed")) {
+        card.classList.remove("revealed", "spec", "bas");
+      } else {
+        card.classList.add("revealed", c.cat);
+      }
+    };
+    grid.appendChild(card);
+  });
+
+  function revealAll() {
+    document.querySelectorAll(".st-card").forEach((card, i) => {
+      card.classList.add("revealed", crimes[i].cat);
+    });
+  }
+  function hideAll() {
+    document.querySelectorAll(".st-card").forEach(card => {
+      card.classList.remove("revealed", "spec", "bas");
+    });
+  }
+</script>
+
+</body>
+</html>

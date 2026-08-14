@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 11 — Affirmative Defences: Key Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --selfdef: #2e5f7e;
+    --selfdef-light: #e3ecf2;
+    --duress: #8a5a2b;
+    --duress-light: #f3e9dc;
+    --necessity: #4a6741;
+    --necessity-light: #e8eee3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px
+    );
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .header .subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .intro {
+    max-width: 780px;
+    margin: 2.5rem auto 1rem;
+    padding: 0 2rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .legend {
+    max-width: 780px;
+    margin: 1rem auto 2.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    font-size: 0.92rem;
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .legend strong { margin-right: 0.5rem; }
+
+  .badge {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .badge-selfdef { background: var(--selfdef-light); color: var(--selfdef); }
+  .badge-duress { background: var(--duress-light); color: var(--duress); }
+  .badge-necessity { background: var(--necessity-light); color: var(--necessity); }
+
+  .section-container {
+    max-width: 820px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-intro {
+    font-size: 0.97rem;
+    color: var(--muted);
+    margin: 0.8rem 0 1.5rem;
+    font-style: italic;
+  }
+
+  .narrative {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .narrative strong { font-weight: 600; color: var(--ink); }
+
+  .case-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .case-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.2rem 1.8rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .case-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .case-body { padding: 1.2rem 1.8rem; }
+
+  .case-facts {
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .case-principle {
+    background: #faf8f4;
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 0.8rem;
+  }
+
+  .case-principle .principle-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .exam-tip {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 0.7rem 1rem;
+    font-size: 0.88rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .exam-tip .tip-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Statute callout */
+  .statute {
+    background: #eef1f4;
+    border: 1px solid #cdd6df;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .statute .statute-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--selfdef);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Hasan restrictions list */
+  .restrictions {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .restrictions h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+    color: var(--duress);
+  }
+
+  .restrictions ol { margin: 0 0 0 1.2rem; }
+  .restrictions li { margin-bottom: 0.5rem; font-size: 0.92rem; }
+  .restrictions li strong { color: var(--ink); }
+
+  /* four-defence framing box */
+  .contrast-box {
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 8px;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contrast-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  .four-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .four-col {
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+
+  .four-col .col-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    opacity: 0.75;
+  }
+
+  .four-col .col-resp {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .four-col .col-desc { font-size: 0.84rem; opacity: 0.82; line-height: 1.55; }
+
+  .four-col.c1 { border-left: 3px solid #c98a8a; }
+  .four-col.c2 { border-left: 3px solid #6ab0d4; }
+  .four-col.c3 { border-left: 3px solid #d4b06a; }
+  .four-col.c4 { border-left: 3px solid #a8c97a; }
+
+  /* comparison table */
+  .compare-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.88rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  table.compare th, table.compare td {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.compare thead th {
+    background: var(--ink);
+    color: var(--parchment);
+    font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+  }
+  table.compare tbody th {
+    font-weight: 600;
+    color: var(--ink);
+    background: #faf8f4;
+    width: 22%;
+  }
+  table.compare tr:last-child td, table.compare tr:last-child th { border-bottom: none; }
+
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.7rem; }
+    .four-grid { grid-template-columns: 1fr; }
+    .case-body, .case-header { padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Topic 11 — Affirmative Defences</h1>
+  <div class="subtitle">Key Cases: Self-Defence · Duress · Necessity</div>
+</div>
+
+<p class="intro">
+  Affirmative defences operate <em>outside</em> the elements of the offence — D admits the actus reus and mens rea but says the circumstances made the conduct permissible or excusable. The hard part is telling them apart, because all of them involve reacting to a threat of harm.
+</p>
+
+<div class="legend">
+  <strong>Key:</strong>
+  <span class="badge badge-selfdef">Self / Private Defence</span>
+  <span class="badge badge-duress">Duress</span>
+  <span class="badge badge-necessity">Necessity</span>
+</div>
+
+<!-- FOUR DEFENCES FRAMING -->
+<div class="section-container">
+  <div class="contrast-box">
+    <h3>One Threat, Four Defences (Illustration 1)</h3>
+    <p style="font-size:0.9rem; opacity:0.85; margin-bottom:1rem;">D threatens V with death unless V helps beat up X. V's response determines the defence:</p>
+    <div class="four-grid">
+      <div class="four-col c1">
+        <div class="col-label">V complies — beats up X</div>
+        <div class="col-resp">Duress (by threats)</div>
+        <div class="col-desc">A wrong against an innocent, excused as a concession to human frailty.</div>
+      </div>
+      <div class="four-col c2">
+        <div class="col-label">V resists — attacks D</div>
+        <div class="col-resp">Self-defence</div>
+        <div class="col-desc">Not a wrong but a justified act against the wrongdoer.</div>
+      </div>
+      <div class="four-col c3">
+        <div class="col-label">V flees — drives dangerously</div>
+        <div class="col-resp">Duress of circumstances</div>
+        <div class="col-desc">A wrong, but victimless, excused as a concession to human frailty.</div>
+      </div>
+      <div class="four-col c4">
+        <div class="col-label">V pushes X down to save him</div>
+        <div class="col-resp">Necessity</div>
+        <div class="col-desc">A justified act — the lesser of two evils — to advance X's good.</div>
+      </div>
+    </div>
+  </div>
+  <div class="narrative" style="margin-bottom:0;">
+    <strong>The crucial distinction:</strong> self-defence and necessity are <em>justifications</em> (the act was the right thing to do — directed at a wrongdoer or to achieve the greater good). Duress and duress of circumstances are <em>excuses</em> (the act was wrong, but we forgive it because no reasonable person could be expected to resist). This justification/excuse split explains why duress is barred from murder but self-defence is not.
+  </div>
+</div>
+
+
+<!-- ===================== PART 1: SELF / PRIVATE DEFENCE ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part One: Public &amp; Private Defence</div>
+  <p class="section-intro">Reasonable force to defend yourself, another, property, or to prevent crime / make an arrest. Available to all crimes involving force — even murder.</p>
+
+  <div class="statute">
+    <div class="statute-label">Statutory Framework</div>
+    <strong>s.3 Criminal Law Act 1967</strong> — reasonable force in prevention of crime or lawful arrest.<br>
+    <strong>s.76 CJIA 2008</strong> (amended by Crime and Courts Act 2013, s.43) — codifies the common law: force is judged on the circumstances <em>as D believed them to be</em> (s.76(3)–(4)); an honest belief need not be reasonable, though reasonableness is evidence of whether it was genuinely held; but no reliance on a mistake caused by <em>voluntary intoxication</em> (s.76(5)); degree of force must not be disproportionate (s.76(6)) — or, for householders, not <em>grossly</em> disproportionate (s.76(5A)).
+  </div>
+
+  <div class="narrative">
+    <strong>The structure of the defence — two questions:</strong> (1) Was force <em>necessary</em> at all, on the facts as D believed them? This limb is <em>subjective</em> — an honest belief counts even if mistaken or unreasonable (<em>Beckford</em>). (2) Was the <em>degree</em> of force reasonable? This limb is <em>objective</em> — judged by the court, though allowing for the heat of the moment (<em>Owino</em>, <em>Palmer</em>).
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Wilkinson [2018] / Demario Williams [2020]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In <em>Wilkinson</em>, a taxi driver returned a non-paying passenger to the start point and was convicted of false imprisonment. In <em>Demario Williams</em>, a youth killed while trying to recover property stolen from him. Both s.3 defences failed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Force must be <strong>preventive, not retaliatory or recuperative</strong>. s.3 justifies force to <em>stop</em> a crime occurring — not to punish, retaliate, or recover property once the theft or robbery is complete. (And in <em>Wilkinson</em>, not paying a fare was not even a crime.)
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Beckford v R [1988]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A police officer shot a man, claiming he believed he was being shot at. The Privy Council set out the governing approach to mistaken belief and pre-emptive force.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Griffiths</div>
+        Force is judged on the facts as D <strong>honestly believed</strong> them, even if mistaken. And: "A man about to be attacked does not have to wait for his assailant to strike the first blow" — a <strong>pre-emptive strike</strong> is permitted where D honestly believes an attack is imminent.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Beckford is the anchor for the subjective "necessity" limb. Now codified in s.76(3)–(4) CJIA 2008.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Field [1972]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D was warned V was coming to attack him. D stayed put, and killed V repelling the attack. The prosecution argued he should have retreated and sought police protection.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        <strong>No duty to retreat.</strong> A person may stand their ground against an unlawful threat. (Contrast duress, where failure to take evasive action defeats the defence — a key distinction.)
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Rashford [2005]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D launched a revenge attack on V; V and friends counter-attacked; D then killed V claiming self-defence.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        <strong>Provoking the attack is not an automatic bar.</strong> Even an initial aggressor may regain the defence if the victim's retaliation was disproportionate enough to justify defensive force in return.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Owino (1996) / Palmer v R [1971]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">These establish how the <em>degree</em> of force is assessed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Reasonableness of the degree of force is <strong>objective</strong> — not whether D thought it reasonable, but whether it <em>was</em>. But the court allows for the heat of the moment: Lord Morris in <em>Palmer</em> — "Detached reflection cannot be expected in the face of an uplifted knife." Now reflected in s.76(7).
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Clegg [1995]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A soldier fired four shots at a car at a checkpoint. The first three might have been in defence of a colleague — but the fourth was fired <em>after</em> the car had passed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Once the <strong>threat has passed, force is no longer defensive</strong> and becomes automatically unreasonable — whatever D's stress or instinct. The honest/instinctive belief is only evidential; it cannot save disproportionate force.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Martin (Anthony) [2001] / Yaman [2012]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In <em>Martin</em>, D shot a fleeing burglar, overestimating the danger (possibly due to a psychiatric disorder). In <em>Yaman</em>, D attacked a court-appointed locksmith with a hammer, mistaking it for a burglary.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        The degree of lawful force is an <strong>objective question of law</strong>. D's honest assessment of how much force was needed is not decisive — shooting a burglar with no evidence of physical threat could not be objectively reasonable, however frightened D was. These cases prompted the 2013 householder reform.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">R (Collins) v SoS for Justice [2016] / R v Ray [2017]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Testing the new householder provision (s.76(5A)): does it make <em>any</em> force short of grossly disproportionate automatically reasonable?</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        <strong>No.</strong> Grossly disproportionate force is always unlawful. But force that is disproportionate <em>without</em> being grossly disproportionate <em>may or may not</em> be reasonable — that is for the jury, weighing all the householder's circumstances. <em>Ray</em> approved this reading.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Householders get a more generous standard (grossly disproportionate) than the general defence (disproportionate) — but it is not a blank cheque. Contrast Tony Martin (householder latitude) with Private Clegg (no latitude).
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Magson [2022] / Gill [2023]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Two recent cases on the <em>scope</em> of the householder provision. In <em>Magson</em>, D killed her ex-partner who broke down the door — but he still lived there. In <em>Gill</em>, D used force believing criminal associates were breaking in (it was the police with a warrant), and the trial judge denied him the defence because of his own drug involvement.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        <em>Magson</em>: the householder defence needs D to believe V is a <strong>trespasser</strong> — a resident ex-partner is not. <em>Gill</em>: a householder does <strong>not</strong> lose the defence merely because he was engaged in his own criminality — "the rule of law applies to everyone, and makes no-one an outlaw."
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Riddell [2017]</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Pursued and stopped by another driver, D nudged the pursuer aside with her car to escape a threatened attack. The trial judge gave the jury only duress of circumstances (a harder defence); she was convicted, and appealed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Using a car to <strong>nudge an attacker aside involves force</strong> — so <em>self-defence</em> was available, not merely duress of circumstances. Appeal allowed. Even driving offences fall within private defence if they involve force directed at the threat.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This case is the bridge between the two defences and the answer to Study Task 1. Force used <em>against the threat</em> = self-defence; merely fleeing dangerously = duress of circumstances.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Article 2 ECHR concern</span>
+      <span class="badge badge-selfdef">Self / Private Defence</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">The "honest belief" test can acquit police who shoot to kill on a mistaken belief — e.g. mistaking ID papers for a gun.</p>
+      <div class="case-principle">
+        <div class="principle-label">Critical Point</div>
+        This sits uneasily with <strong>Article 2 ECHR</strong>, which permits lethal force only where "absolutely necessary." An honest-but-unreasonable mistaken killing is hardly absolutely necessary, yet the domestic test acquits. Good material for an evaluative essay.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== PART 2: DURESS ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part Two: Duress</div>
+  <p class="section-intro">A concession to human frailty: D commits a wrong against an innocent because the alternative — death or serious injury — is more than the law can demand a person resist.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> Duress is the law's most uneasy defence — it excuses victimising an innocent person to save yourself. So the courts hedge it with restrictions. The framework was set in <em>Graham</em> (the two-limb test), tightened by the House of Lords in <em>Hasan</em>, and held firmly out of murder by <em>Howe</em> and <em>Gotts</em>.
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Graham [1982]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D, under the influence and in fear of his lover K, helped K strangle D's wife. Charged with murder, he pleaded duress. The defence was left to the jury, who convicted; the Court of Appeal upheld it.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Lane CJ's two-limb test</div>
+        (1) Was D impelled to act because he <em>reasonably believed</em> he faced death or serious injury? (2) Would a <strong>sober person of reasonable firmness, sharing D's characteristics</strong>, have responded the same way? Limb one is partly subjective (belief), limb two is objective (fortitude).
+      </div>
+    </div>
+  </div>
+
+  <div class="restrictions">
+    <h3>The Seven Hasan [2005] Restrictions (Lord Bingham)</h3>
+    <ol>
+      <li><strong>Death or serious injury</strong> — the threat must be of this level (not lesser harms).</li>
+      <li><strong>Directed at D or someone close</strong> — D, immediate family, or someone for whom D reasonably feels responsible.</li>
+      <li><strong>Objective tests</strong> — D's belief and conduct judged by reasonableness.</li>
+      <li><strong>Direct causation</strong> — the threat must have directly caused the criminal conduct.</li>
+      <li><strong>No reasonable evasive action</strong> — if D could have escaped or sought protection, no defence.</li>
+      <li><strong>No voluntary exposure</strong> — D must not have laid himself open to the duress (e.g. joining a gang).</li>
+      <li><strong>Not murder, attempted murder, or some treason</strong> — these are excluded entirely.</li>
+    </ol>
+    <p style="font-size:0.85rem; color:var(--muted); margin-top:0.7rem;">In <em>Hasan</em> itself, D pleaded duress to aggravated burglary from threats by a violent criminal associate. These restrictions apply (with the possible exception of (2)) equally to duress of circumstances.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Valderrama-Vega [1985]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D smuggled cocaine under several pressures: threats to expose his homosexuality, financial pressure, <em>and</em> threats of death/injury to him and his family.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Covers two restrictions. (1) <strong>Nature of threat:</strong> a threat to expose homosexuality alone is not enough — it must be death or serious injury. (2) <strong>Causation:</strong> the death threat need not be the <em>sole</em> cause; the defence survives if it operated <em>at least in part</em>. But if D acted solely on the non-qualifying threat, no defence.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Quayle [2005]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D used cannabis to relieve severe neurological pain after a leg amputation, and pleaded duress of circumstances to a Misuse of Drugs Act charge.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        <strong>Severe pain does not amount to serious injury.</strong> The threatened harm must meet the death/serious-injury threshold.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">A (RJ) [2012]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D falsely retracted rape allegations against her husband, claiming fear of serious injury; convicted of perverting the course of justice. Two points emerged.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        (1) <em>Obiter:</em> a credible <strong>threat of rape</strong> can ground duress — an important extension of the "serious injury" category. (2) But on the facts, her fear, though real, was <strong>not based on reasonable grounds</strong> (no threat had been made when she retracted) — so the objective limb failed.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Shayler [2001]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A security service member leaked documents claiming he was protecting the public. The defence of duress of circumstances was ruled unavailable — he could not identify any specific imminent threat to identifiable people.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Woolf</div>
+        On restriction (2): the protected class is <strong>wider</strong> than D's close circle. It includes people D is placed in a position to protect — e.g. those in a building D could save from a bomb. But the peril must be <em>imminent</em> and the people identifiable; a vague risk is not enough.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Hegarty [1994] / Bowen [1997]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Testing which of D's characteristics can be attributed to the "reasonable person" in limb two. <em>Hegarty</em>: emotional instability / neurotic state — ignored. <em>Bowen</em>: very low IQ — ignored.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Stuart-Smith LJ in Bowen</div>
+        Mere timidity, pliability or susceptibility is <strong>not</strong> attributed to the reasonable person. But genuine categories affecting resistance <em>may</em> be: <strong>age, pregnancy, serious physical disability, recognised psychiatric conditions, possibly sex</strong>. The characteristic must be consistent with a coherent notion of a reasonable person.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Add <em>Sewell [2004]</em>: cumulative domestic abuse / rape producing "learned helplessness" can be taken into account — the law won't demand steadfastness under unremitting abuse.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Gill [1963] / Hudson and Taylor [1971]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">On restriction (5), evasive action. <em>Gill</em>: D had a chance to raise the alarm and escape — defence lost. <em>Hudson and Taylor</em>: teenage witnesses threatened to perjure themselves; the CA initially accepted that seeking police protection is not always realistic.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        If D could <strong>reasonably have taken evasive action</strong> (escape, police protection), duress fails. <em>Hudson and Taylor</em>'s relaxed approach was <strong>disapproved in Hasan</strong>: Lord Bingham required D to apprehend <em>immediate or almost immediate</em> death/serious injury. This is the sharpest contrast with self-defence (no duty to retreat).
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Sharpe [1987] / Heath [2000]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">On restriction (6), voluntary exposure. <em>Sharpe</em>: D joined a criminal gang, then claimed duress for a robbery. <em>Heath</em>: a drug user coerced by his own dealer.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Those who <strong>voluntarily associate with violent criminals</strong> cannot rely on duress. <em>Hasan</em> widened this: D is disqualified not only where he <em>actually</em> foresaw coercion, but where he <strong>ought reasonably to have foreseen</strong> it. (Also <em>Mullally</em>.) A form of prior fault.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Lynch [1975] → Howe [1987] → Gotts [1992]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">The murder saga. <em>Lynch</em> allowed duress for an <em>accessory</em> to murder. <em>Howe</em> overruled it — no duress for murder, principal <em>or</em> accessory. <em>Gotts</em> extended the bar to attempted murder.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Hailsham in Howe</div>
+        Duress is <strong>no defence to murder or attempted murder</strong>. A reasonable person does not take an innocent life to save his own — that is not choosing the lesser of two evils but "the end justifies the means." The bar rests on <em>Dudley and Stephens</em>.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        But duress <em>is</em> available to <strong>conspiracy to murder</strong> (<em>Ness [2011]</em>). And note the incoherence (Study Task 3): duress is available for s.18 GBH, but lost if V later dies of poor treatment and it becomes murder — the same culpability, different result, decided by chance.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== PART 3: DURESS OF CIRCUMSTANCES ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part Three: Duress of Circumstances</div>
+  <p class="section-intro">Same rules as duress by threats — but the pressure comes from the situation, not a person's command. The crime is chosen by D as a means of escape.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> Born from a run of 1980s driving cases, this defence gradually broke free of driving, then of victimless crimes, and began edging toward a general defence of necessity. Watch the conceptual drift across the cases — from "I was escaping a threat" (excuse) toward "I chose the lesser of two evils" (justification).
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Willer [1986] / Conway [1989]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts"><em>Willer</em>: D drove through a pedestrian precinct to escape a threatening gang. <em>Conway</em>: D drove off dangerously believing his passenger was under attack — in fact by plain-clothes police.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Duress can answer a driving charge where D drives to <strong>escape a threat of death or serious injury</strong>, even though no one ordered the specific crime. <em>Conway</em> confirms the defence survives a <strong>reasonable mistake</strong> as to the threat.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Martin [1989]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A disqualified driver drove his stepson to work after his wife threatened suicide if he did not. The CA held the defence should have gone to the jury.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        The first case to explicitly recognise <strong>duress of circumstances as a distinct defence</strong>, and to confirm the <em>Graham</em>/<em>Hasan</em> rules apply to it. No human "commander" is needed — the circumstances supply the compulsion.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Pommell [1995] / S and L [2009]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts"><em>Pommell</em>: D possessed a loaded machine gun, claiming he had taken it to stop the owner using it and meant to hand it to police. <em>S and L</em>: employing unlicensed security guards to address a terror risk.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        The defence broke free of driving — <em>Pommell</em> was the <strong>first non-driving application</strong>. This is where it starts to "transmute into necessity": D is no longer just escaping a threat, but acting to prevent a greater harm.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Petgrave [2018]</span>
+      <span class="badge badge-duress">Duress</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D mounted the pavement fleeing a dangerous gang and injured an innocent pedestrian — charged with causing serious injury by dangerous driving.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Duress of circumstances can apply <strong>even where an innocent person is victimised</strong> — not only to victimless crimes. A notable extension, though the courts have not let it grow to match the full breadth of duress by threats.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== PART 4: NECESSITY ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part Four: Necessity</div>
+  <p class="section-intro">The lesser of two evils. Long resisted by the courts as a threat to the rule of law — now accepted in a narrow, mainly medical, justificatory form.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> The courts feared necessity would "open a door which no man could shut" (<em>Southwark</em>). The classic bar is <em>Dudley and Stephens</em> — you cannot kill an innocent to save yourself. But the defence survives in two forms: as an <em>excuse</em> (now largely absorbed into duress of circumstances) and as a <em>justification</em> (accepted for medical intervention, and in <em>Re A</em>, even as a defence to what would otherwise be murder).
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Dudley and Stephens (1884)</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Two shipwrecked sailors killed and ate the cabin boy after days adrift. Charged with murder, they pleaded necessity.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Necessity is <strong>no defence to killing an innocent to save oneself</strong>. The foundational bar — later relied on by Lord Hailsham in <em>Howe</em> to exclude duress from murder too. To allow it would let individual judgement override the sanctity of innocent life.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Buckoke v GLC [1971] / Southwark LBC v Williams [1971]</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts"><em>Buckoke</em>: no defence for a fire engine jumping a red light en route to an emergency. <em>Southwark</em>: no defence of necessity to trespass for homeless squatters.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Denning's "floodgates"</div>
+        Necessity would "open a door which no man could shut" — others "would imagine they were in need, or invent a need." The <strong>rule-of-law objection</strong>: individuals cannot be licensed to break the law in pursuit of a self-judged greater good.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Re F [1990] / Bournewood [1999]</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts"><em>Re F</em>: sterilisation of a mentally incompetent patient declared lawful on a "best interests" balance. <em>Bournewood</em>: detention of a mentally disordered patient justified <em>ex post facto</em>.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Goff</div>
+        Necessity operates as a <strong>justification</strong> for medical intervention on those who cannot consent, on a "best interests" basis. No emergency is required — it can cover even "humdrum" routine care. The patient's own welfare/rights are advanced by the defence.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">St George's Healthcare v S [1998] / Re C [1994]</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts"><em>St George's</em>: a forced caesarean on a competent woman who refused. <em>Re C</em>: a leg amputation refused by a competent patient.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        The medical necessity justification <strong>cannot override the express wishes of a competent patient</strong>. Autonomy prevails — necessity fills the gap only where consent is impossible, not where it is refused.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Re A (Conjoined Twins) [2001]</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Surgery to separate twins sharing a heart would save the stronger twin but inevitably kill the weaker. Without it, both would die. Was the operation lawful, given that intentionally causing certain death is murder?</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Brooke LJ's three conditions</div>
+        Necessity as a <strong>justification can excuse even murder</strong> where: (1) the act is needed to avoid inevitable and irreparable evil; (2) no more is done than reasonably necessary; (3) the evil inflicted is not disproportionate to the evil avoided. Crucially, the death was a <strong>side-effect</strong> of a proper act — not, as in <em>Dudley and Stephens</em>, a means to an end.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This is the standout case — necessity defeating murder. Distinguish it from <em>Dudley and Stephens</em> on the means/side-effect line. It would not justify killing one patient to harvest organs for others (that is a means to an end).
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Perka v The Queen (1984)</span>
+      <span class="badge badge-necessity">Necessity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A Canadian case offering the broad conceptual definition the English courts have only partly adopted.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        "Necessity covers all cases where non-compliance with the law is excused by an <strong>emergency</strong> or justified by the <strong>pursuit of some greater good</strong>." English law accepts the emergency (excuse) branch via duress of circumstances, and the greater-good (justification) branch only narrowly, mainly in medical cases.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== COMPARISON TABLE ===================== -->
+<div class="section-container">
+  <div class="section-heading">Comparison: Telling the Defences Apart</div>
+  <p class="section-intro">A stated learning outcome — knowing which defence fits which combination of circumstances.</p>
+
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Self / Private Defence</th>
+          <th>Duress (by threats)</th>
+          <th>Necessity / Duress of Circumstances</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Nature</th>
+          <td>Justification — a right act</td>
+          <td>Excuse — a wrong, forgiven</td>
+          <td>Justification (necessity) / excuse (DoC)</td>
+        </tr>
+        <tr>
+          <th>Force directed at</th>
+          <td>The wrongdoer / threat</td>
+          <td>An innocent third party</td>
+          <td>No one (DoC) / a side-effect victim (necessity)</td>
+        </tr>
+        <tr>
+          <th>Duty to retreat?</th>
+          <td>No (Field)</td>
+          <td>Yes — must take evasive action (Hasan)</td>
+          <td>Yes — emergency with no alternative</td>
+        </tr>
+        <tr>
+          <th>Available to murder?</th>
+          <td>Yes</td>
+          <td>No (Howe, Gotts)</td>
+          <td>Necessity: yes, as side-effect (Re A). DoC: no</td>
+        </tr>
+        <tr>
+          <th>Mistaken belief</th>
+          <td>Honest belief suffices, even if unreasonable (Beckford)</td>
+          <td>Must be reasonable (Graham, Hasan)</td>
+          <td>Must be reasonable (Conway)</td>
+        </tr>
+        <tr>
+          <th>Anchor authority</th>
+          <td>s.3 CLA 1967; s.76 CJIA 2008; Beckford</td>
+          <td>Graham; Hasan</td>
+          <td>Dudley &amp; Stephens; Re A; Pommell</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="narrative" style="margin-bottom:0;">
+    <strong>The decision path in a problem question:</strong> Did D direct force <em>at the threat/wrongdoer</em>? → self-defence. Was D <em>ordered by a person</em> to commit a specific crime against an innocent? → duress by threats. Did D break the law to <em>escape a situation</em>, harming no one? → duress of circumstances. Did D choose the <em>lesser of two evils for the greater good</em> (esp. medical)? → necessity. And always check the murder bar, the evasive-action requirement, and whether the mistaken belief needs to be reasonable.
+  </div>
+</div>
+
+<div class="footer">
+  Cases selected from LA1010 Criminal Law, Topic 11 — Defences 2: Affirmative Defences. For educational purposes only.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Unit — Recall Prototype (Topics 9–11)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    /* defence-category tones, consistent with the Topic 10/11 guides */
+    --consent: #9c5a3c;     --consent-l: #f3e6df;
+    --auto: #2e5f7e;        --auto-l: #e3ecf2;
+    --insanity: #4a6741;    --insanity-l: #e8eee3;
+    --intox: #6b4a7e;       --intox-l: #f0e8f3;
+    --selfdef: #2f6f8f;     --selfdef-l: #e2eef3;
+    --duress: #9c3b4a;      --duress-l: #f3e1e4;
+    --necessity: #6a7a3a;   --necessity-l: #ecefdf;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px);
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 700; letter-spacing: 0.02em;
+    margin-bottom: 0.4rem; position: relative;
+  }
+  .header .subtitle {
+    font-size: 0.9rem; font-weight: 300; opacity: 0.7;
+    letter-spacing: 0.08em; text-transform: uppercase; position: relative;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .intro { margin: 2rem auto 1.5rem; font-size: 1.02rem; color: var(--muted); text-align: center; }
+
+  /* ---- Anatomy panel ---- */
+  .anatomy {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.4rem 1.6rem; margin-bottom: 2.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .anatomy h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .anatomy .sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 1rem; font-style: italic; }
+  .field { display: grid; grid-template-columns: 130px 1fr; gap: 0.8rem; padding: 0.55rem 0; border-top: 1px dashed var(--border); align-items: baseline; }
+  .field:first-of-type { border-top: none; }
+  .field .flabel {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); font-weight: 600; padding-top: 0.15rem;
+  }
+  .field .fval { font-size: 0.93rem; }
+  .field.disc .flabel { color: var(--accent); }
+  .field.disc .fval { background: var(--accent-light); padding: 0.5rem 0.7rem; border-radius: 5px; border-left: 3px solid var(--accent); }
+
+  /* ---- Controls ---- */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center;
+    justify-content: space-between; margin-bottom: 1.4rem;
+  }
+  .modes { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .modes button {
+    font-family: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+    padding: 0.45rem 0.9rem; background: var(--card-bg); color: var(--muted);
+    border: none; cursor: pointer; transition: all 0.15s;
+  }
+  .modes button + button { border-left: 1px solid var(--border); }
+  .modes button.on { background: var(--ink); color: var(--parchment); }
+  .right-controls { display: flex; gap: 0.7rem; align-items: center; }
+  .counter { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .btn {
+    font-family: inherit; font-size: 0.82rem; font-weight: 600;
+    padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;
+    background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold);
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--gold); color: #fff; }
+
+  /* ---- Card ---- */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 1.2rem;
+  }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.8rem 1.4rem; border-bottom: 1px solid var(--border); background: #faf8f4;
+  }
+  .tag-subject { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .badge {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 3px; font-weight: 600; white-space: nowrap;
+  }
+  .b-hidden { background: var(--border); color: var(--muted); }
+  .b-consent { background: var(--consent-l); color: var(--consent); }
+  .b-auto { background: var(--auto-l); color: var(--auto); }
+  .b-insanity { background: var(--insanity-l); color: var(--insanity); }
+  .b-intox { background: var(--intox-l); color: var(--intox); }
+  .b-selfdef { background: var(--selfdef-l); color: var(--selfdef); }
+  .b-duress { background: var(--duress-l); color: var(--duress); }
+  .b-necessity { background: var(--necessity-l); color: var(--necessity); }
+
+  .card-body { padding: 1.4rem 1.6rem 1.6rem; }
+  .cue-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+  .cue-text { font-size: 1.12rem; font-family: 'Cormorant Garamond', serif; line-height: 1.5; }
+  .cue-text.facts { font-family: 'Source Sans 3', sans-serif; font-size: 1rem; font-weight: 300; }
+  .prompt { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+  .reveal-btn {
+    display: block; width: 100%; margin-top: 1.3rem;
+    font-family: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em;
+    padding: 0.7rem; border-radius: 7px; cursor: pointer;
+    background: var(--ink); color: var(--parchment); border: none; transition: opacity 0.15s;
+  }
+  .reveal-btn:hover { opacity: 0.88; }
+
+  .answer { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 2px solid var(--border); display: none; }
+  .answer.show { display: block; animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .ans-row { margin-bottom: 0.9rem; }
+  .ans-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; margin-bottom: 0.2rem; }
+  .ans-case { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; }
+  .ans-statute { font-size: 0.9rem; }
+  .ans-ratio { font-size: 0.95rem; }
+  .ans-disc {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0; padding: 0.7rem 1rem; font-size: 0.9rem; margin-top: 0.4rem;
+  }
+  .ans-disc .ans-label { color: var(--accent); }
+
+  .nav { display: flex; justify-content: space-between; gap: 0.7rem; margin-bottom: 2rem; }
+  .nav button {
+    flex: 1; font-family: inherit; font-size: 0.88rem; font-weight: 600;
+    padding: 0.6rem; border-radius: 7px; cursor: pointer;
+    background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); transition: all 0.15s;
+  }
+  .nav button:hover { background: var(--ink); color: var(--parchment); }
+
+  .footer { text-align: center; padding: 1.5rem 2rem 2.5rem; font-size: 0.8rem; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    .header h1 { font-size: 1.6rem; }
+    .field { grid-template-columns: 1fr; gap: 0.2rem; }
+    .controls { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>The Unit</h1>
+  <div class="subtitle">Recall Prototype · Criminal Law, Topics 9–11</div>
+</div>
+
+<div class="wrap">
+
+  <p class="intro">A format test, not a finished deck. Each record is one atomic unit — section, case, facts, ratio, and a <em>don't-confuse-with</em> line — drilled as active recall and interleaved across three defence areas. The question is whether this unit holds up well enough to be the thing every case from here gets logged into.</p>
+
+  <!-- ANATOMY -->
+  <div class="anatomy">
+    <h2>Anatomy of one unit</h2>
+    <p class="sub">The six fields. The last one is the part a normal flashcard skips — and the part that fixes interference.</p>
+    <div class="field"><span class="flabel">Tag</span><span class="fval">Criminal Law · Topic 11 · Self-defence</span></div>
+    <div class="field"><span class="flabel">Statute</span><span class="fval">s.76 CJIA 2008; s.3 Criminal Law Act 1967</span></div>
+    <div class="field"><span class="flabel">Case</span><span class="fval">Beckford v R [1988]</span></div>
+    <div class="field"><span class="flabel">Facts</span><span class="fval">Officer shot a man dead, honestly but mistakenly believing he was armed and about to fire.</span></div>
+    <div class="field"><span class="flabel">Ratio</span><span class="fval">The <em>necessity</em> limb is subjective — D is judged on the facts as he honestly believed them, even if the belief was mistaken or unreasonable.</span></div>
+    <div class="field disc"><span class="flabel">Don't confuse</span><span class="fval">vs <em>Owino / Palmer</em> — the <em>degree</em> of force is objective. Beckford = <em>whether</em> force was needed (subjective); Owino = <em>how much</em> was reasonable (objective).</span></div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="modes">
+      <button id="m-facts" class="on" onclick="setMode('facts')">Facts → recall</button>
+      <button id="m-case" onclick="setMode('case')">Case → recall</button>
+    </div>
+    <div class="right-controls">
+      <span class="counter" id="counter">1 / 1</span>
+      <button class="btn" onclick="shuffle()">Shuffle</button>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="card-top">
+      <span class="tag-subject" id="tag">Criminal Law</span>
+      <span class="badge b-hidden" id="badge">Defence?</span>
+    </div>
+    <div class="card-body">
+      <div class="cue-label" id="cueLabel">Scenario</div>
+      <div class="cue-text" id="cueText"></div>
+      <div class="prompt" id="prompt"></div>
+
+      <button class="reveal-btn" id="revealBtn" onclick="reveal()">Reveal the unit</button>
+
+      <div class="answer" id="answer">
+        <div class="ans-row"><div class="ans-label">Case</div><div class="ans-case" id="aCase"></div></div>
+        <div class="ans-row"><div class="ans-label">Statute / framework</div><div class="ans-statute" id="aStatute"></div></div>
+        <div class="ans-row" id="aFactsRow"><div class="ans-label">Facts</div><div class="ans-ratio" id="aFacts"></div></div>
+        <div class="ans-row"><div class="ans-label">Ratio</div><div class="ans-ratio" id="aRatio"></div></div>
+        <div class="ans-row ans-disc"><div class="ans-label">Don't confuse with</div><div id="aDisc"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button onclick="prev()">← Previous</button>
+    <button onclick="next()">Next →</button>
+  </div>
+
+  <div class="footer">Prototype for format-testing only · LA1010 Topics 9–11 · cases drawn from your own Topic 10/11 guides</div>
+</div>
+
+<script>
+  const UNITS = [
+    { tag:"Criminal Law · T9 · Consent", cat:"consent", badge:"Consent",
+      case:"AG's Reference (No 6 of 1980)",
+      statute:"Common law; offences under ss.47/20 OAPA 1861",
+      facts:"Two men settled a quarrel with a bare-fist fight in the street, one suffering a bloody nose and bruises.",
+      ratio:"Consent is no defence where actual bodily harm is intended and/or caused — save for recognised exceptions (properly conducted sports, surgery, lawful chastisement, etc.).",
+      disc:"This is the rule; Brown and Wilson are the application. Ask first: is ABH+ intended/caused? If yes, consent is irrelevant unless an exception applies." },
+
+    { tag:"Criminal Law · T9 · Consent", cat:"consent", badge:"Consent",
+      case:"R v Brown [1994]",
+      statute:"ss.47 / 20 OAPA 1861",
+      facts:"Group of men engaged in consensual sado-masochistic acts causing wounding and ABH; all participants consented.",
+      ratio:"Consent is not a defence to ABH/wounding; satisfying sado-masochistic desire is not a 'good reason' to fall within the exceptions. Public interest limits what one can consent to.",
+      disc:"vs Wilson — same level of harm, opposite result. Brown = no good reason (criminalised); Wilson = personal adornment (not criminalised). The line is the 'good reason' category, not the severity." },
+
+    { tag:"Criminal Law · T9 · Consent", cat:"consent", badge:"Consent",
+      case:"R v Wilson [1996]",
+      statute:"s.47 OAPA 1861",
+      facts:"Husband branded his initials onto his wife's buttocks with a hot knife, at her request.",
+      ratio:"Consent was a valid defence — treated as akin to tattooing / personal adornment between spouses, not in the public interest to criminalise.",
+      disc:"vs Brown — decided two years later, harder to reconcile. Distinguished on 'good reason': adornment in a marital home vs organised sado-masochism. Strong critical-essay tension." },
+
+    { tag:"Criminal Law · T9 · Consent", cat:"consent", badge:"Consent",
+      case:"s.71 Domestic Abuse Act 2021",
+      statute:"s.71 DA Act 2021 (statute, not a case)",
+      facts:"Parliament's response to defendants raising 'rough sex gone wrong' to escape liability for serious harm.",
+      ratio:"A person cannot consent to the infliction of serious harm (ABH and above) for the purposes of sexual gratification — codifying and entrenching Brown.",
+      disc:"This is the statutory lock on Brown. Don't cite it for the general consent rule (that's AG's Ref No 6); cite it specifically for sexual-gratification harm." },
+
+    { tag:"Criminal Law · T10 · Automatism", cat:"auto", badge:"Automatism",
+      case:"R v Quick [1973]",
+      statute:"Common law (failure of proof — actus reus)",
+      facts:"Diabetic nurse assaulted a patient during a hypoglycaemic episode caused by taking insulin and then not eating.",
+      ratio:"The trigger was an EXTERNAL factor (the insulin), so the proper defence is automatism — capable of producing a full acquittal.",
+      disc:"vs Hennessy — the mirror case. Quick = external (insulin) = automatism. Hennessy = internal (the diabetes itself / failing to take insulin) = insanity. The cause, not the condition's name, decides." },
+
+    { tag:"Criminal Law · T10 · Insanity", cat:"insanity", badge:"Insanity",
+      case:"R v Hennessy [1989]",
+      statute:"M'Naghten Rules (special verdict)",
+      facts:"Diabetic, in a hyperglycaemic state from failing to take insulin, took a car and drove while effectively absent in mind.",
+      ratio:"The cause was INTERNAL — the diabetes (disease) itself — so it is a disease of the mind: insanity, not automatism.",
+      disc:"vs Quick — identical-sounding facts, opposite outcome. Internal cause = insanity (special verdict); external cause = automatism (acquittal). State both case facts together to avoid swapping them." },
+
+    { tag:"Criminal Law · T10 · Insanity", cat:"insanity", badge:"Insanity",
+      case:"M'Naghten's Case [1843]",
+      statute:"M'Naghten Rules",
+      facts:"D, suffering insane delusions, killed the Prime Minister's secretary, mistaking him for the PM.",
+      ratio:"Insanity: a defect of reason, from disease of the mind, such that D did not know the nature and quality of the act, OR did not know it was (legally) wrong.",
+      disc:"vs automatism — insanity is INTERNAL and denies responsibility, not just mens rea. Note: 'wrong' means legally wrong (Windle); irresistible impulse/compulsion is NOT enough (Keal)." },
+
+    { tag:"Criminal Law · T10 · Intoxication", cat:"intox", badge:"Intoxication",
+      case:"DPP v Beard [1920]",
+      statute:"Common law (specific intent)",
+      facts:"D, drunk, killed a girl during a rape; the question was whether his drunkenness could affect his murder liability.",
+      ratio:"For SPECIFIC intent crimes, voluntary intoxication that prevents D forming the intent may negate mens rea (here reducing murder to manslaughter).",
+      disc:"vs Majewski — the core pairing. Beard = specific intent (intoxication may help). Majewski = basic intent (it never does). Self-test: can the crime be committed recklessly? Yes = basic; No = specific." },
+
+    { tag:"Criminal Law · T10 · Intoxication", cat:"intox", badge:"Intoxication",
+      case:"DPP v Majewski [1977]",
+      statute:"Common law (basic intent)",
+      facts:"D, intoxicated on drink and drugs, attacked a publican and police, claiming no memory of it.",
+      ratio:"Voluntary intoxication is no defence to BASIC intent offences — the recklessness in getting intoxicated supplies the required mens rea.",
+      disc:"vs Beard (specific intent may be negated) and vs Kingston (involuntary, but mere disinhibition still no defence). Majewski is the blocker for basic-intent crimes only." },
+
+    { tag:"Criminal Law · T10 · Intoxication", cat:"intox", badge:"Intoxication",
+      case:"R v Kingston [1995]",
+      statute:"Common law (involuntary intoxication)",
+      facts:"D was secretly drugged, then encouraged to abuse a boy so he could be blackmailed; he carried it out.",
+      ratio:"Even INVOLUNTARY intoxication is no defence where it merely disinhibited D rather than preventing mens rea — 'a drugged intent is still an intent.'",
+      disc:"vs Beard/Majewski — those are about voluntary intoxication and intent type. Kingston's point is different: involuntariness only helps if it actually negated mens rea, not if D still intended while disinhibited." },
+
+    { tag:"Criminal Law · T11 · Self-defence", cat:"selfdef", badge:"Self-defence",
+      case:"Beckford v R [1988]",
+      statute:"s.76 CJIA 2008; s.3 CLA 1967",
+      facts:"Officer shot a man dead, honestly but mistakenly believing he was armed and about to fire.",
+      ratio:"The necessity limb is subjective — D is judged on the facts as he honestly believed them, even if mistaken or unreasonable.",
+      disc:"vs Owino/Palmer — degree of force is objective. Beckford = whether force was needed (subjective belief); Owino = how much force was reasonable (objective). Two different limbs of one defence." },
+
+    { tag:"Criminal Law · T11 · Self-defence", cat:"selfdef", badge:"Self-defence",
+      case:"Owino [1996] / Palmer v R [1971]",
+      statute:"s.76(6)-(7) CJIA 2008",
+      facts:"Cases establishing how the degree of force used in self-defence is assessed.",
+      ratio:"The DEGREE of force is judged objectively — was it reasonable? — but allowing for the heat of the moment ('detached reflection cannot be expected in the face of an uplifted knife').",
+      disc:"vs Beckford — the subjective limb. Don't merge them: belief in the threat is subjective (Beckford); the amount of force is objective (Owino/Palmer)." },
+
+    { tag:"Criminal Law · T11 · Duress", cat:"duress", badge:"Duress",
+      case:"R v Graham [1982] / R v Hasan [2005]",
+      statute:"Common law",
+      facts:"Graham helped kill his wife under threats from his lover; Hasan later set the strict modern boundaries of the defence.",
+      ratio:"Two-limb test (Graham): (1) reasonable belief in a threat of death/serious injury; (2) a sober person of reasonable firmness would have given way. Hasan tightens it — imminence, no safe escape, no voluntary association with violent criminals.",
+      disc:"vs duress of circumstances (no human ordering the specific crime — pressure comes from the situation) and vs self-defence (justification, not an excuse). Duress = excuse for wronging an innocent." },
+
+    { tag:"Criminal Law · T11 · Duress", cat:"duress", badge:"Duress",
+      case:"R v Howe [1987] / R v Gotts [1992]",
+      statute:"Common law (murder bar)",
+      facts:"Howe: duress raised to murder. Gotts: duress raised to attempted murder.",
+      ratio:"Duress is NO defence to murder (Howe) or attempted murder (Gotts) — the law will not let one choose to take an innocent life to save one's own.",
+      disc:"vs self-defence, which IS available to murder. This is the justification/excuse payoff: self-defence justifies the killing; duress only excuses, and excuse runs out at murder." },
+
+    { tag:"Criminal Law · T11 · Necessity", cat:"necessity", badge:"Necessity",
+      case:"Dudley and Stephens (1884)",
+      statute:"Common law",
+      facts:"Shipwrecked sailors killed and ate the weakest cabin boy to survive; he might have lived if not killed.",
+      ratio:"Necessity is no defence to the murder of an innocent person — you cannot weigh one innocent life as worth less than others.",
+      disc:"vs Re A (Conjoined Twins) — apply the 'survivable future' test. Dudley = the boy might have lived (no defence). Re A = the weaker twin was doomed regardless (necessity allowed). And vs duress of circumstances, which bars murder anyway." },
+  ];
+
+  let order = UNITS.map((_, i) => i);
+  let pos = 0;
+  let mode = 'facts';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('m-facts').classList.toggle('on', m === 'facts');
+    document.getElementById('m-case').classList.toggle('on', m === 'case');
+    render();
+  }
+
+  function shuffle() {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    pos = 0;
+    render();
+  }
+
+  function next() { pos = (pos + 1) % order.length; render(); }
+  function prev() { pos = (pos - 1 + order.length) % order.length; render(); }
+
+  function reveal() {
+    document.getElementById('answer').classList.add('show');
+    document.getElementById('revealBtn').style.display = 'none';
+    // in facts mode the defence badge is the answer — show it now
+    const u = UNITS[order[pos]];
+    const badge = document.getElementById('badge');
+    badge.textContent = u.badge;
+    badge.className = 'badge b-' + u.cat;
+  }
+
+  function render() {
+    const u = UNITS[order[pos]];
+    document.getElementById('counter').textContent = (pos + 1) + ' / ' + order.length;
+
+    // reset answer
+    document.getElementById('answer').classList.remove('show');
+    document.getElementById('revealBtn').style.display = 'block';
+
+    const badge = document.getElementById('badge');
+    const tag = document.getElementById('tag');
+    const cueLabel = document.getElementById('cueLabel');
+    const cueText = document.getElementById('cueText');
+    const prompt = document.getElementById('prompt');
+    const factsRow = document.getElementById('aFactsRow');
+
+    if (mode === 'facts') {
+      // hide which defence — identifying it is the skill
+      badge.textContent = 'Defence?';
+      badge.className = 'badge b-hidden';
+      tag.textContent = 'Criminal Law';
+      cueLabel.textContent = 'Scenario';
+      cueText.textContent = u.facts;
+      cueText.className = 'cue-text facts';
+      prompt.textContent = 'Which defence? Which authority and statute? State the rule — and what it gets confused with.';
+      factsRow.style.display = 'none';
+    } else {
+      badge.textContent = u.badge;
+      badge.className = 'badge b-' + u.cat;
+      tag.textContent = u.tag;
+      cueLabel.textContent = 'Authority';
+      cueText.textContent = u.case;
+      cueText.className = 'cue-text';
+      prompt.textContent = 'State the facts, the statute, the ratio — and the don\u2019t-confuse-with line.';
+      factsRow.style.display = 'block';
+    }
+
+    document.getElementById('aCase').textContent = u.case;
+    document.getElementById('aStatute').textContent = u.statute;
+    document.getElementById('aFacts').textContent = u.facts;
+    document.getElementById('aRatio').textContent = u.ratio;
+    document.getElementById('aDisc').textContent = u.disc;
+  }
+
+  render();
+</script>
+</body>
+</html>

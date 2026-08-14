@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 12 — Theft and Burglary: Study Guide by Learning Outcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px);
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem; font-weight: 700;
+    letter-spacing: 0.02em; margin-bottom: 0.4rem; position: relative;
+  }
+
+  .header .subtitle {
+    font-size: 0.95rem; font-weight: 300; opacity: 0.7;
+    letter-spacing: 0.08em; text-transform: uppercase; position: relative;
+  }
+
+  .intro {
+    max-width: 800px; margin: 2.5rem auto 1rem; padding: 0 2rem;
+    font-size: 1.05rem; color: var(--muted); text-align: center;
+  }
+
+  .note-box {
+    max-width: 800px; margin: 1rem auto 2.5rem; padding: 1rem 1.5rem;
+    background: var(--gold-light); border-left: 4px solid var(--gold);
+    font-size: 0.92rem; border-radius: 0 6px 6px 0;
+  }
+
+  .container { max-width: 840px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+
+  .part-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 700; color: var(--accent);
+    margin: 2.5rem 0 0.3rem; padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .part-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; font-style: italic; }
+
+  .lo-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; margin-bottom: 1.6rem; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .lo-header {
+    display: flex; align-items: baseline; gap: 0.9rem;
+    padding: 1.2rem 1.6rem 0.9rem; border-bottom: 1px solid var(--border);
+  }
+  .lo-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 700; color: var(--accent); white-space: nowrap;
+  }
+  .lo-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+    font-weight: 600; color: var(--ink); line-height: 1.3;
+  }
+
+  .lo-body { padding: 1.2rem 1.6rem; }
+
+  .lo-body p { margin-bottom: 0.9rem; font-size: 1rem; }
+  .lo-body p:last-child { margin-bottom: 0; }
+
+  .statute {
+    background: #faf8f4; border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem; margin: 0.4rem 0 1rem; font-size: 0.92rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .statute .s-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); font-weight: 600; display: block; margin-bottom: 0.2rem;
+  }
+
+  .cases-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--gold); font-weight: 600; margin: 1rem 0 0.5rem;
+  }
+  .case-item { margin-bottom: 0.6rem; font-size: 0.92rem; }
+  .case-item:last-child { margin-bottom: 0; }
+  .case-name { font-weight: 600; color: var(--ink); }
+  .case-desc { color: var(--muted); }
+
+  .watch {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    padding: 0.7rem 1rem; margin-top: 1rem; font-size: 0.9rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .watch .w-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 600; display: block; margin-bottom: 0.2rem;
+  }
+
+  .split-table {
+    width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem;
+  }
+  .split-table td {
+    padding: 0.5rem 0.8rem; border: 1px solid var(--border); vertical-align: top;
+  }
+  .split-table .ar-cell { background: var(--green-light); }
+  .split-table .mr-cell { background: var(--accent-light); }
+  .split-table .head-cell { font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+
+  em.term { font-style: italic; color: var(--accent); font-weight: 400; }
+
+  .footer {
+    text-align: center; padding: 2rem; font-size: 0.82rem; color: var(--muted);
+    border-top: 1px solid var(--border); max-width: 800px; margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.6rem; }
+    .lo-header { flex-direction: column; gap: 0.2rem; }
+    .lo-body, .lo-header { padding-left: 1.1rem; padding-right: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Theft &amp; Burglary</h1>
+  <div class="subtitle">Topic 12 · Study Guide by Learning Outcome · Theft Act 1968</div>
+</div>
+
+<p class="intro">
+  Each card maps one learning outcome to the governing section, the cases that decide it, and the point most likely to be tested. Use it as a checklist: cover the body of a card and try to state the rule and lead case before reading. After the textbook, return and fill the gaps.
+</p>
+
+<div class="note-box">
+  <strong>The core provision — s.1(1) Theft Act 1968:</strong> "A person is guilty of theft if he <em>dishonestly appropriates property belonging to another with the intention of permanently depriving</em> the other of it." Five elements, each with its own section: appropriation (s.3), property (s.4), belonging to another (s.5), dishonesty (s.2), intention permanently to deprive (s.6).
+</div>
+
+<div class="container">
+
+  <div class="part-heading">Part A — Theft</div>
+  <div class="part-sub">Sections 1–6, Theft Act 1968</div>
+
+  <!-- LO 1 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">1</span>
+      <span class="lo-title">State and discuss the elements of theft under s.1</span>
+    </div>
+    <div class="lo-body">
+      <p>Theft is one offence built from five cumulative elements — the prosecution must prove every one. Be able to recite s.1(1) verbatim and then unpack each element to its defining section.</p>
+      <div class="statute">
+        <span class="s-label">The five elements</span>
+        (1) <strong>Appropriation</strong> — s.3 &nbsp;·&nbsp; (2) <strong>Property</strong> — s.4 &nbsp;·&nbsp; (3) <strong>Belonging to another</strong> — s.5 &nbsp;·&nbsp; (4) <strong>Dishonestly</strong> — s.2 &nbsp;·&nbsp; (5) <strong>Intention of permanently depriving</strong> — s.6
+      </div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        In a problem question, walk the elements in statutory order (3→4→5→2→6) or the s.1 order — but be consistent, and never collapse two elements into one paragraph. Examiners reward clean separation.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 2 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">2</span>
+      <span class="lo-title">Identify which elements are actus reus and which are mens rea</span>
+    </div>
+    <div class="lo-body">
+      <table class="split-table">
+        <tr>
+          <td class="head-cell ar-cell">Actus reus</td>
+          <td class="head-cell mr-cell">Mens rea</td>
+        </tr>
+        <tr>
+          <td class="ar-cell">Appropriation (s.3)<br>Property (s.4)<br>Belonging to another (s.5)</td>
+          <td class="mr-cell">Dishonesty (s.2)<br>Intention permanently to deprive (s.6)</td>
+        </tr>
+      </table>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        A clean way to remember it: the three "what happened" elements are conduct/circumstance (AR); the two "what was in the defendant's head" elements are mental (MR). Coincidence of AR and MR (your Topic 6) still applies — dishonesty and intent must exist at the moment of appropriation.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 3 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">3</span>
+      <span class="lo-title">Explain what a thing in action is and how it can be stolen</span>
+    </div>
+    <div class="lo-body">
+      <p>A <em class="term">thing (chose) in action</em> is intangible property — a right that has no physical existence but is enforceable by legal action. The classic example is a bank balance: a credit balance is a debt the bank owes you, which you can sue to recover. Other examples are shares, copyright, trade marks and debts.</p>
+      <div class="statute">
+        <span class="s-label">s.4(1)</span>
+        "Property" includes money and all other property, real or personal, including <em>things in action</em> and other intangible property.
+      </div>
+      <p>It is stolen by an act that assumes the owner's rights over it — typically by reducing or drawing on the balance.</p>
+      <div class="cases-label">Key cases</div>
+      <div class="case-item"><span class="case-name">R v Kohn (1979)</span> <span class="case-desc">— company accountant drew cheques on the company account for his own use; he appropriated the company's thing in action (its credit balance / contractual right against the bank).</span></div>
+      <div class="case-item"><span class="case-name">R v Williams (Roy) (2001)</span> <span class="case-desc">— builder over-charged elderly clients and had cheques paid into his account; appropriation of the reduction in their bank balances.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        Note the <strong>Preddy [1996]</strong> gap: where money moves from V's account to D's, V's chose in action is extinguished and a brand-new one is created in D's account — so D never appropriates <em>V's existing</em> property. This was a real loophole, patched by the Theft (Amendment) Act 1996 and now largely handled by the Fraud Act 2006 (your Topic 13). Worth a sentence if a transfer-of-funds scenario appears.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 4 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">4</span>
+      <span class="lo-title">Explain the relevance of consent to appropriation</span>
+    </div>
+    <div class="lo-body">
+      <p>This is the most conceptually loaded outcome in the topic. The question is whether an <em class="term">appropriation</em> requires the absence of the owner's consent. The settled answer is <strong>no</strong> — appropriation is a neutral act and consent is irrelevant to whether it occurs.</p>
+      <div class="statute">
+        <span class="s-label">s.3(1)</span>
+        Any assumption by a person of the rights of an owner amounts to an appropriation. (Assuming <em>any one</em> right is enough — <strong>Morris [1984]</strong>: switching price labels.)
+      </div>
+      <div class="cases-label">The line of authority</div>
+      <div class="case-item"><span class="case-name">Lawrence v MPC (1972)</span> <span class="case-desc">— Italian student let the taxi driver take extra fare from his wallet; appropriation found despite apparent consent.</span></div>
+      <div class="case-item"><span class="case-name">DPP v Gomez (1993)</span> <span class="case-desc">— goods obtained with worthless cheques; HL confirmed appropriation occurs even where the owner consents or authorises the act. Settled the Lawrence/Morris tension in favour of Lawrence.</span></div>
+      <div class="case-item"><span class="case-name">R v Hinks (2000)</span> <span class="case-desc">— carer accepted large "gifts" from a man of low intelligence; HL held that accepting even a fully <em>valid gift</em> is an appropriation. Theft can occur where civil law sees a perfectly good transfer of title.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point — the controversy</span>
+        Hinks means the criminal law and civil law can pull apart: title passes validly, yet the recipient is a thief. The whole weight of liability then falls on <strong>dishonesty</strong>. This is the classic essay tension — be ready to argue both that it over-criminalises (Beatson &amp; Simester critiques) and that it protects the vulnerable.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 5 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">5</span>
+      <span class="lo-title">Explain what it means for property to "belong to another"</span>
+    </div>
+    <div class="lo-body">
+      <p>"Belonging to another" is far wider than ownership. It covers anyone with possession or control, or any proprietary right or interest — which means you can steal your <em>own</em> property.</p>
+      <div class="statute">
+        <span class="s-label">s.5(1)</span>
+        Property belongs to any person having possession or control of it, or having any proprietary right or interest in it.
+      </div>
+      <div class="cases-label">Key cases &amp; sub-rules</div>
+      <div class="case-item"><span class="case-name">R v Turner (No 2) (1971)</span> <span class="case-desc">— D took his own car from a garage without paying; the garage had possession/control, so he stole his own car.</span></div>
+      <div class="case-item"><span class="case-name">s.5(3) — obligation to deal with property in a particular way:</span> <span class="case-desc"><strong>Hall (1973)</strong> (travel agent — no obligation re specific funds, not theft) v <strong>Davidge v Bunnett (1984)</strong> (flatmate spent gas-bill money — obligation existed, theft) and <strong>Klineberg &amp; Marsden (1999)</strong> (timeshare deposits).</span></div>
+      <div class="case-item"><span class="case-name">s.5(4) — property got by another's mistake:</span> <span class="case-desc"><strong>A-G's Ref (No 1 of 1983)</strong> — policewoman overpaid wages was under a legal obligation to restore the excess; failing to do so could be theft.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        Don't reach for s.5(3) unless there is a genuine <em>legal</em> obligation to retain and deal with that <em>specific</em> property — a mere debt isn't enough (that's the Hall point). Identify the obligation precisely before applying it.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 6 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">6</span>
+      <span class="lo-title">Explain how the jury decides whether an appropriation is dishonest</span>
+    </div>
+    <div class="lo-body">
+      <p>Two stages. First check the three statutory situations where D is <em>not</em> dishonest; if none applies, apply the common-law test.</p>
+      <div class="statute">
+        <span class="s-label">s.2(1) — not dishonest if D believes:</span>
+        (a) he has a legal right to deprive; (b) the owner would consent if they knew; (c) the owner cannot be found by taking reasonable steps. &nbsp;<strong>s.2(2):</strong> willingness to pay does not prevent a finding of dishonesty.
+      </div>
+      <div class="cases-label">The test beyond s.2</div>
+      <div class="case-item"><span class="case-name">Ivey v Genting Casinos (2017)</span> <span class="case-desc">— UKSC replaced the old <em>Ghosh</em> test. (i) Establish D's actual state of knowledge or belief as to the facts (subjective); (ii) ask whether the conduct was dishonest by the standards of ordinary decent people (objective).</span></div>
+      <div class="case-item"><span class="case-name">R v Barton &amp; Booth (2020)</span> <span class="case-desc">— Court of Appeal confirmed the Ivey test applies in criminal law, formally burying Ghosh's second (subjective) limb.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        The killed-off <em>Ghosh</em> limb asked whether D <em>realised</em> ordinary people would regard the act as dishonest. That is gone. Don't cite Ghosh as good law — cite Ivey/Barton and note Ghosh only to show you know the history.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 7 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">7</span>
+      <span class="lo-title">Explain intention to permanently deprive, with reference to s.6</span>
+    </div>
+    <div class="lo-body">
+      <p>The default rule is intuitive: D must intend the owner never to get the property back — mere borrowing is not theft. Section 6 then <em>extends</em> that idea to certain situations that fall short of a literal permanent taking.</p>
+      <div class="statute">
+        <span class="s-label">s.6(1)</span>
+        D has the intention if he means to treat the thing as his own to <em>dispose of regardless of the other's rights</em>; borrowing or lending counts only if "for a period and in circumstances making it equivalent to an outright taking or disposal."
+      </div>
+      <div class="cases-label">Key cases</div>
+      <div class="case-item"><span class="case-name">R v Lloyd (1985)</span> <span class="case-desc">— cinema films borrowed, copied, returned; <em>not</em> theft, because all their "goodness, virtue and practical value" had not been taken. Sets the high threshold for borrowing = permanent deprivation.</span></div>
+      <div class="case-item"><span class="case-name">R v Velumyl (1989)</span> <span class="case-desc">— took money from the office safe intending to repay with different notes; still IPD, because he could not return the exact notes.</span></div>
+      <div class="case-item"><span class="case-name">DPP v Lavender (1994)</span> <span class="case-desc">— moved council doors from one property to another; "dispose of" was read broadly as "deal with."</span></div>
+      <div class="case-item"><span class="case-name">R v Easom (1971)</span> <span class="case-desc">— rummaged a handbag, took nothing; conditional intent ("I'll take it if it's worth taking") is not IPD of any specified item. Important for attempt and burglary too.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        Reach for s.6 only when the facts fall short of obvious permanent deprivation (ransom, pawning, abandoning where the owner is unlikely to recover, draining the value). If D simply takes and keeps, s.1 alone is enough — don't over-deploy s.6.
+      </div>
+    </div>
+  </div>
+
+  <div class="part-heading">Part B — Burglary</div>
+  <div class="part-sub">Section 9, Theft Act 1968</div>
+
+  <!-- LO 8 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">8</span>
+      <span class="lo-title">State and discuss s.9(1)(a) burglary</span>
+    </div>
+    <div class="lo-body">
+      <div class="statute">
+        <span class="s-label">s.9(1)(a)</span>
+        D is guilty if he <em>enters</em> a building or part of a building <em>as a trespasser</em> and <em>with intent</em> to commit one of the ulterior offences in s.9(2).
+      </div>
+      <p>Liability is fixed at the <strong>moment of entry</strong>. D need not actually commit (or even attempt) the ulterior offence — the guilty intent at entry is what completes the offence. Elements: (i) entry; (ii) of a building/part; (iii) as a trespasser, with knowledge or recklessness as to the trespass; (iv) ulterior intent at the time of entry.</p>
+    </div>
+  </div>
+
+  <!-- LO 9 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">9</span>
+      <span class="lo-title">State and discuss s.9(1)(b) burglary</span>
+    </div>
+    <div class="lo-body">
+      <div class="statute">
+        <span class="s-label">s.9(1)(b)</span>
+        D is guilty if, <em>having entered</em> a building or part as a trespasser, he <em>steals or attempts to steal</em>, or <em>inflicts or attempts to inflict GBH</em> on any person therein.
+      </div>
+      <p>Here the focus is on what D actually <em>does after</em> entry. At the point of entry D needs only the mens rea of trespass — no ulterior intent required. The completed (or attempted) theft/GBH inside is what triggers liability.</p>
+    </div>
+  </div>
+
+  <!-- LO 10 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">10</span>
+      <span class="lo-title">Explain the difference between s.9(1)(a) and s.9(1)(b)</span>
+    </div>
+    <div class="lo-body">
+      <table class="split-table">
+        <tr>
+          <td class="head-cell ar-cell">s.9(1)(a)</td>
+          <td class="head-cell mr-cell">s.9(1)(b)</td>
+        </tr>
+        <tr>
+          <td class="ar-cell"><strong>Intent at entry.</strong> Ulterior intent must exist as D enters.</td>
+          <td class="mr-cell"><strong>Conduct after entry.</strong> Only trespass intent needed at entry.</td>
+        </tr>
+        <tr>
+          <td class="ar-cell">Ulterior offence need <strong>not</strong> be committed or attempted.</td>
+          <td class="mr-cell">Theft/GBH must actually be <strong>committed or attempted</strong> inside.</td>
+        </tr>
+        <tr>
+          <td class="ar-cell">Wider list: theft, GBH, <strong>or criminal damage</strong>.</td>
+          <td class="mr-cell">Narrower list: theft or GBH <strong>only</strong>.</td>
+        </tr>
+      </table>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        Many problem questions let you charge <em>both</em>: if D enters intending to steal (→ (a) complete on entry) and then steals (→ (b) complete inside). Spot both and explain why each applies.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 11 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">11</span>
+      <span class="lo-title">List the substantive offences for each form of burglary</span>
+    </div>
+    <div class="lo-body">
+      <div class="statute">
+        <span class="s-label">s.9(1)(a) — via s.9(2), the intended offences are:</span>
+        (i) stealing anything in the building; (ii) inflicting GBH on any person therein; (iii) doing unlawful (criminal) damage to the building or anything in it.
+      </div>
+      <div class="statute">
+        <span class="s-label">s.9(1)(b) — the committed/attempted offences are:</span>
+        stealing (or attempting); inflicting GBH (or attempting). No criminal damage; no sexual offence.
+      </div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        <strong>Rape was removed</strong> from burglary by the Sexual Offences Act 2003 — entry as a trespasser with intent to commit a sexual offence is now its own offence under <strong>s.63 SOA 2003</strong>. Don't list rape under s.9. And note criminal damage is an (a)-only offence — it is <em>not</em> a way of committing (b) burglary.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 12 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">12</span>
+      <span class="lo-title">Explain what "entry as a trespasser" involves</span>
+    </div>
+    <div class="lo-body">
+      <p>Two limbs: a factual <em class="term">entry</em>, and that entry being <em class="term">trespassory</em>.</p>
+      <div class="cases-label">"Entry"</div>
+      <div class="case-item"><span class="case-name">R v Collins (1973)</span> <span class="case-desc">— entry must be "effective and substantial" (the original test).</span></div>
+      <div class="case-item"><span class="case-name">R v Brown (1985)</span> <span class="case-desc">— softened to "effective": leaning through a shop window to rummage was sufficient entry.</span></div>
+      <div class="case-item"><span class="case-name">R v Ryan (1996)</span> <span class="case-desc">— D stuck in a window with only head and arm inside, unable to reach anything; still capable of being an "entry." Entry need not be effective enough to enable the intended crime.</span></div>
+      <div class="cases-label">"Trespasser"</div>
+      <div class="case-item"><span class="case-name">R v Collins (1973)</span> <span class="case-desc">— D must enter without consent/right <em>and</em> know, or be reckless as to, the facts making the entry trespassory. Whether he was invited in before or after entering was decisive.</span></div>
+    </div>
+  </div>
+
+  <!-- LO 13 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">13</span>
+      <span class="lo-title">When can someone be a burglar despite having the occupier's consent to enter?</span>
+    </div>
+    <div class="lo-body">
+      <p>Where permission to enter is granted for a particular purpose, entering for a <em>different, unauthorised</em> purpose exceeds the permission and makes the entry trespassory.</p>
+      <div class="cases-label">Key case</div>
+      <div class="case-item"><span class="case-name">R v Jones &amp; Smith (1976)</span> <span class="case-desc">— Smith had general permission to enter his father's house, but entered to steal two TVs. Entering in excess of the permission granted made him a trespasser, even though he was "allowed in." Permission is vitiated when used for a purpose outside its scope.</span></div>
+      <div class="watch">
+        <span class="w-label">Exam point</span>
+        This pairs naturally with Collins. The doctrine criminalises the dishonest guest/employee — watch for facts where D has a key or a standing invitation but enters with a thieving purpose.
+      </div>
+    </div>
+  </div>
+
+  <!-- LO 14 -->
+  <div class="lo-card">
+    <div class="lo-header">
+      <span class="lo-num">14</span>
+      <span class="lo-title">Explain "building" and "part of a building"</span>
+    </div>
+    <div class="lo-body">
+      <p>"Building" is not defined exhaustively, but requires a <em class="term">degree of permanence</em>. "Part of a building" lets D be a trespasser in a sub-area even where lawfully present elsewhere.</p>
+      <div class="cases-label">"Building"</div>
+      <div class="case-item"><span class="case-name">B and S v Leathley (1979)</span> <span class="case-desc">— a freezer container resting on railway sleepers, connected to electricity, used for storage = a building (sufficient permanence).</span></div>
+      <div class="case-item"><span class="case-name">Norfolk Constabulary v Seekings &amp; Gould (1986)</span> <span class="case-desc">— a lorry trailer with its wheels still on, used for storage = <em>not</em> a building (lacked permanence).</span></div>
+      <div class="case-item"><span class="case-name">s.9(4)</span> <span class="case-desc">— "building" expressly includes an inhabited vehicle or vessel (caravan, houseboat), even while the occupant is temporarily away.</span></div>
+      <div class="cases-label">"Part of a building"</div>
+      <div class="case-item"><span class="case-name">R v Walkington (1979)</span> <span class="case-desc">— customer lawfully in a shop went behind the counter into a till area; that area was a "part of a building" he had no permission to enter, so he was a trespasser <em>in that part</em>.</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Topic 12 study guide · Theft Act 1968 (with Sexual Offences Act 2003, s.63; dishonesty per Ivey v Genting [2017] / Barton &amp; Booth [2020]). For revision against the LA1010 learning outcomes — verify all citations against Wilson &amp; Lammasniemi and Blackstone's Statutes before exam use.
+</div>
+
+</body>
+</html>

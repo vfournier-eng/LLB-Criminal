@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>s.2 Fraud vs s.11 Obtaining Services — Decider (expanded)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+    --blue: #2e5f7e;
+    --blue-light: #e3ecf2;
+    --purple: #6b4a7e;
+    --purple-light: #f0e8f3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .header {
+    background: var(--ink); color: var(--parchment);
+    padding: 1.8rem 2rem 1.5rem; text-align: center;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .header .subtitle {
+    font-size: 0.8rem; opacity: 0.7; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 1.5rem; }
+  .intro { font-size: 1rem; color: var(--muted); margin-bottom: 1.4rem; }
+
+  .q-block {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px;
+    padding: 1rem 1.2rem; margin-bottom: 0.9rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .q-label {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 600; margin-bottom: 0.15rem;
+  }
+  .q-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .q-tag.s2 { color: var(--accent); }
+  .q-tag.s11 { color: var(--blue); }
+  .q-hint { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0.7rem; }
+  .q-buttons { display: flex; gap: 0.6rem; }
+  .toggle {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem; font-weight: 600;
+    padding: 0.45rem 1.4rem; border-radius: 6px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--ink); cursor: pointer; transition: all 0.15s;
+  }
+  .toggle:hover { border-color: var(--gold); }
+  .toggle.on-yes { background: var(--green); color: var(--parchment); border-color: var(--green); }
+  .toggle.on-no  { background: var(--accent); color: var(--parchment); border-color: var(--accent); }
+
+  .result {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px;
+    padding: 1.3rem 1.4rem; margin: 1.4rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .req-box { margin-bottom: 1rem; }
+  .req-head {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .req-head.s2 { color: var(--accent); }
+  .req-head.s11 { color: var(--blue); }
+  .req-item { font-size: 0.92rem; margin-bottom: 0.25rem; display: flex; gap: 0.5rem; align-items: baseline; }
+  .mark { font-weight: 700; min-width: 1.1rem; }
+  .mark.yes { color: var(--green); }
+  .mark.no  { color: var(--accent); }
+  .mark.pending { color: var(--border); }
+  .req-verdict { font-size: 0.9rem; font-weight: 600; margin-top: 0.35rem; padding-left: 1.6rem; }
+  .req-verdict.made { color: var(--green); }
+  .req-verdict.not  { color: var(--muted); }
+
+  .verdict {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700;
+    border-top: 1px solid var(--border); padding-top: 0.9rem; margin-top: 0.4rem;
+  }
+  .verdict.both     { color: var(--purple); }
+  .verdict.s2only   { color: var(--accent); }
+  .verdict.s11only  { color: var(--blue); }
+  .verdict.neither  { color: var(--muted); }
+  .verdict.empty    { color: var(--muted); font-size: 1.1rem; border-top: none; padding-top: 0; }
+
+  h2.sec {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700;
+    margin: 1.8rem 0 0.7rem; color: var(--ink);
+  }
+
+  .eg {
+    background: var(--card-bg); border: 1px solid var(--border); border-left-width: 4px;
+    border-radius: 0 7px 7px 0; padding: 0.7rem 1rem; margin-bottom: 0.7rem; font-size: 0.9rem;
+  }
+  .eg.both    { border-left-color: var(--purple); }
+  .eg.s11only { border-left-color: var(--blue); }
+  .eg.neither { border-left-color: var(--muted); }
+  .eg .tag {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; float: right;
+  }
+  .eg.both .tag    { color: var(--purple); }
+  .eg.s11only .tag { color: var(--blue); }
+  .eg.neither .tag { color: var(--muted); }
+  .eg b { color: var(--ink); }
+  .eg .why { color: var(--muted); margin-top: 0.2rem; }
+
+  table.diff { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
+  table.diff th, table.diff td {
+    border: 1px solid var(--border); padding: 0.6rem 0.8rem; text-align: left; font-size: 0.88rem;
+  }
+  table.diff th { background: #faf8f4; font-weight: 600; font-size: 0.8rem; }
+  table.diff td:first-child { font-weight: 600; width: 30%; }
+  table.diff .s2c { color: var(--accent); }
+  table.diff .s11c { color: var(--blue); }
+
+  .note {
+    background: var(--gold-light); border-left: 4px solid var(--gold);
+    padding: 0.9rem 1.1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-top: 0.5rem;
+  }
+  .note .lbl {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+    font-weight: 600; display: block; margin-bottom: 0.3rem;
+  }
+  @media (max-width: 560px) { table.diff td:first-child { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Fraud by False Representation <span style="opacity:.5">vs</span> Obtaining Services Dishonestly</h1>
+  <div class="subtitle">s.2 Fraud Act 2006 · s.11 Fraud Act 2006 · expanded</div>
+</div>
+
+<div class="wrap">
+  <p class="intro">Fraud (s.2) needs <b>two</b> things; obtaining services (s.11) needs its own. Answer the three questions and watch which requirement passes or fails — that's where the two offences split.</p>
+
+  <div class="q-block">
+    <span class="q-tag s2">For s.2 · requirement 1</span>
+    <div class="q-label">1. Did D make a <em>false representation</em>?</div>
+    <div class="q-hint">A false statement or impression — express, implied, by conduct, or to a machine. (Actually asserting something untrue, not just acting dishonestly.)</div>
+    <div class="q-buttons">
+      <button class="toggle" data-q="rep" data-v="yes">Yes</button>
+      <button class="toggle" data-q="rep" data-v="no">No</button>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <span class="q-tag s2">For s.2 · requirement 2</span>
+    <div class="q-label">2. Was the intended gain or loss in <em>money or property</em>?</div>
+    <div class="q-hint">s.5: the gain/loss must be financial. Saving money, getting cash or goods = yes. Pure status, access, sex, a queue place = no.</div>
+    <div class="q-buttons">
+      <button class="toggle" data-q="gain" data-v="yes">Yes</button>
+      <button class="toggle" data-q="gain" data-v="no">No</button>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <span class="q-tag s11">For s.11</span>
+    <div class="q-label">3. Did D obtain a <em>service provided on a payment basis</em>?</div>
+    <div class="q-hint">s.11(2): the service must be one for which payment is expected, and actually obtained. A free service (or no service) = no.</div>
+    <div class="q-buttons">
+      <button class="toggle" data-q="svc" data-v="yes">Yes</button>
+      <button class="toggle" data-q="svc" data-v="no">No</button>
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <h2 class="sec">The six quiz scenarios, worked</h2>
+
+  <div class="eg neither"><span class="tag">Neither</span><b>1. Sneaks into a school pool</b> that's free for pupils, to dodge his own pool's charge.<div class="why">No representation (he just sneaks in) → no s.2. The pool is free → no payment basis → no s.11.</div></div>
+
+  <div class="eg both"><span class="tag">Both (official)</span><b>2. Pretends to be Muslim</b> to get a child into a fee-paying religious school.<div class="why">False rep (religion) + a fee-paying place (paid service). Classed as fraud too — but whether the place is a <em>financial</em> gain is the debatable bit (see note below).</div></div>
+
+  <div class="eg both"><span class="tag">Both</span><b>3. Pretends to be a pensioner</b> to avoid the full pool charge.<div class="why">False rep (age) + a real financial gain (pays less) → s.2. The pool is a paid service → s.11.</div></div>
+
+  <div class="eg neither"><span class="tag">Neither</span><b>4. Promises marriage</b> to obtain sex.<div class="why">Rep made, but the gain (sex) isn't money/property → no s.2. Sex isn't a paid-for service → no s.11.</div></div>
+
+  <div class="eg neither"><span class="tag">Neither</span><b>5. Claims a bad back</b> to jump a concert queue.<div class="why">Rep made, but a better queue place isn't financial → no s.2. Not a paid-for service → no s.11.</div></div>
+
+  <div class="eg s11only"><span class="tag">s.11 only</span><b>6. Lies about a golf handicap</b> to join a top club.<div class="why">Rep made, but club membership isn't a gain in money/property → no s.2. Membership <em>is</em> a paid-for service → s.11. The textbook "services but not fraud" case.</div></div>
+
+  <h2 class="sec">Requirements at a glance</h2>
+  <table class="diff">
+    <tr><th></th><th class="s2c">s.2 — false representation</th><th class="s11c">s.11 — obtaining services</th></tr>
+    <tr><td>Conduct</td><td>A <b>false representation</b></td><td><b>Any dishonest act</b></td></tr>
+    <tr><td>What's targeted</td><td>A gain/loss in <b>money or property</b></td><td>A <b>service</b> on a payment basis</td></tr>
+    <tr><td>Result needed?</td><td><b>No</b> — complete on the rep</td><td><b>Yes</b> — service actually obtained</td></tr>
+    <tr><td>Dishonesty</td><td>Ivey only</td><td>Ivey only</td></tr>
+  </table>
+
+  <div class="note">
+    <span class="lbl">The one genuinely fine line</span>
+    The trickiest judgment is whether a non-monetary benefit counts as a gain "in money or property." Compare scenarios 2 and 6: both lie about a status to enter a paid-for, restricted institution, yet the official answers split them (school = fraud; club = not). The honest test: does D end up better off in <em>money or property</em>, or just in <em>status/access</em>? Status-only → likely no fraud, though still s.11 if it's a paid service. Where it's arguable, say so and argue both sides — that's what earns the marks.
+  </div>
+</div>
+
+<script>
+  const state = { rep: null, gain: null, svc: null };
+
+  function markHTML(val) {
+    if (val === true)  return '<span class="mark yes">✓</span>';
+    if (val === false) return '<span class="mark no">✗</span>';
+    return '<span class="mark pending">·</span>';
+  }
+
+  function render() {
+    document.querySelectorAll('.toggle').forEach(btn => {
+      const q = btn.dataset.q, v = btn.dataset.v;
+      btn.classList.remove('on-yes', 'on-no');
+      if (state[q] === true && v === 'yes') btn.classList.add('on-yes');
+      if (state[q] === false && v === 'no') btn.classList.add('on-no');
+    });
+
+    const el = document.getElementById('result');
+    const allAnswered = state.rep !== null && state.gain !== null && state.svc !== null;
+
+    // s.2 checklist
+    let s2block =
+      '<div class="req-box"><div class="req-head s2">Fraud (s.2) needs both:</div>' +
+      '<div class="req-item">' + markHTML(state.rep)  + '<span>A false representation</span></div>' +
+      '<div class="req-item">' + markHTML(state.gain) + '<span>Intended gain/loss in money or property</span></div>';
+    if (state.rep !== null && state.gain !== null) {
+      const s2 = state.rep && state.gain;
+      s2block += '<div class="req-verdict ' + (s2 ? 'made' : 'not') + '">' +
+        (s2 ? '→ s.2 made out' : '→ s.2 NOT made out (a requirement fails)') + '</div>';
+    }
+    s2block += '</div>';
+
+    // s.11 checklist
+    let s11block =
+      '<div class="req-box"><div class="req-head s11">Obtaining services (s.11) needs:</div>' +
+      '<div class="req-item">' + markHTML(state.svc) + '<span>A paid-for service, obtained by a dishonest act</span></div>';
+    if (state.svc !== null) {
+      s11block += '<div class="req-verdict ' + (state.svc ? 'made' : 'not') + '">' +
+        (state.svc ? '→ s.11 made out' : '→ s.11 NOT made out') + '</div>';
+    }
+    s11block += '</div>';
+
+    // overall verdict
+    let verdict;
+    if (!allAnswered) {
+      verdict = '<div class="verdict empty">Answer all three to see the verdict ↑</div>';
+    } else {
+      const s2 = state.rep && state.gain;
+      const s11 = state.svc;
+      let cls, txt;
+      if (s2 && s11)        { cls = 'both';    txt = 'Both — s.2 and s.11 (charge either)'; }
+      else if (s2 && !s11)  { cls = 's2only';  txt = 's.2 only — fraud by false representation'; }
+      else if (!s2 && s11)  { cls = 's11only'; txt = 's.11 only — obtaining services dishonestly'; }
+      else                  { cls = 'neither'; txt = 'Neither — look to theft / making off / no offence'; }
+      verdict = '<div class="verdict ' + cls + '">' + txt + '</div>';
+    }
+
+    el.innerHTML = s2block + s11block + verdict;
+  }
+
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state[btn.dataset.q] = (btn.dataset.v === 'yes');
+      render();
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>

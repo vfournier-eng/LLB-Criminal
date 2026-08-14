@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criminal Damage — The Thinking Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+    --blue: #2e5f7e;
+    --blue-light: #e3ecf2;
+    --purple: #6b4a7e;
+    --purple-light: #f0e8f3;
+    --sienna: #7a5230;
+    --sienna-light: #efe4d3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  .header {
+    background: var(--ink); color: var(--parchment);
+    padding: 1.8rem 2rem 1.5rem; text-align: center;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .header .subtitle {
+    font-size: 0.82rem; opacity: 0.7; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .stage { max-width: 740px; margin: 0 auto; padding: 1.5rem; }
+
+  .dots { display: flex; justify-content: center; gap: 0.45rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--border); cursor: pointer; border: none; padding: 0;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .dot:hover { transform: scale(1.25); }
+  .dot.active { background: var(--accent); transform: scale(1.25); }
+  .dot.done { background: var(--gold); }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    padding: 1.8rem 2rem;
+    min-height: 360px;
+  }
+  .phase {
+    display: inline-block;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 600; padding: 4px 12px; border-radius: 4px; margin-bottom: 0.9rem;
+  }
+  .phase.start      { background: var(--gold-light); color: var(--gold); }
+  .phase.ar         { background: var(--green-light); color: var(--green); }
+  .phase.mr         { background: var(--accent-light); color: var(--accent); }
+  .phase.excuse     { background: var(--purple-light); color: var(--purple); }
+  .phase.aggravated { background: var(--blue-light); color: var(--blue); }
+  .phase.arson      { background: var(--sienna-light); color: var(--sienna); }
+  .phase.conclude   { background: #e3e6ee; color: var(--ink); }
+  .phase.apply      { background: var(--accent); color: var(--parchment); }
+
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem; font-weight: 700; color: var(--ink);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .card h2 .qn { color: var(--accent); margin-right: 0.4rem; }
+
+  .card p { margin-bottom: 0.9rem; font-size: 1.0rem; }
+
+  .statute {
+    background: #faf8f4; border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem; margin: 0.6rem 0 1rem; border-radius: 0 4px 4px 0; font-size: 0.9rem;
+  }
+  .statute .lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+    font-weight: 600; display: block; margin-bottom: 0.25rem;
+  }
+  .statute em { font-style: italic; }
+
+  .cases-lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold);
+    font-weight: 600; margin: 0.9rem 0 0.4rem;
+  }
+  .case { font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .case b { color: var(--ink); font-weight: 600; }
+  .case span { color: var(--muted); }
+
+  .trap {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    padding: 0.6rem 1rem; margin-top: 1rem; border-radius: 0 4px 4px 0; font-size: 0.88rem;
+  }
+  .trap .lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    font-weight: 600; display: block; margin-bottom: 0.2rem;
+  }
+
+  .scenario {
+    background: #faf8f4; border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.7rem 1rem; margin-bottom: 0.7rem; font-size: 0.9rem;
+  }
+  .scenario b { color: var(--accent); }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; }
+  .btn {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--parchment); cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .counter { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  @media (max-width: 560px) {
+    .card { padding: 1.3rem 1.2rem; }
+    .card h2 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Criminal Damage — The Thinking Process</h1>
+  <div class="subtitle">Run these on any criminal damage problem · Criminal Damage Act 1971</div>
+</div>
+
+<div class="stage">
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"></div>
+  <div class="controls">
+    <button class="btn ghost" id="prev">‹ Back</button>
+    <span class="counter" id="counter"></span>
+    <button class="btn" id="next">Next ›</button>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    phase: "Start here", pclass: "start",
+    title: "Start with the statute — and two questions",
+    body: `
+      <div class="statute"><span class="lbl">Criminal Damage Act 1971</span>
+      Two offences: <b>simple</b> (s.1(1)) and <b>aggravated</b> (s.1(2)). <b>Arson</b> (s.1(3)) = criminal damage by fire (charge as arson; max life).</div>
+      <p>Identify the property, then ask the two routing questions:</p>
+      <p>1. <b>Whose property</b> was damaged? (simple needs another's; aggravated doesn't)<br>
+      2. Was <b>life endangered</b> by the damage? (if so → aggravated)</p>
+      <p>Then walk it like theft — <b>actus reus</b> (property → belonging to another → damage), then <b>mens rea</b> — and finally check <b>lawful excuse</b> (s.5).</p>
+    `
+  },
+  {
+    phase: "Simple CD · AR Q1", pclass: "ar",
+    qn: "1", title: "Is it property?",
+    body: `
+      <div class="statute"><span class="lbl">s.10(1)</span>
+      Property of a <em>tangible</em> nature, real or personal, including money.</div>
+      <p>The rules are almost the <b>mirror image</b> of theft:</p>
+      <div class="case"><b>Includes land &amp; buildings</b> <span>— unlike theft; indeed the usual target (arson).</span></div>
+      <div class="case"><b>Excludes things in action &amp; intangibles</b> <span>— unlike theft; they can't be physically damaged.</span></div>
+      <div class="case"><b>Wild creatures</b> <span>— tamed/captive: yes. Wild mushrooms, and flowers/fruit/foliage growing wild: no.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Don't carry the theft definition straight over — on land and on intangibles, criminal damage is the opposite way round.</div>
+    `
+  },
+  {
+    phase: "Simple CD · AR Q2", pclass: "ar",
+    qn: "2", title: "Does it belong to another?",
+    body: `
+      <div class="statute"><span class="lbl">s.10(2)</span>
+      Belongs to anyone with <em>custody or control</em>, a <em>proprietary right or interest</em> (not an equitable interest from an agreement to transfer), or a <em>charge</em>.</div>
+      <p>You <b>can</b> damage your own property if it <em>also</em> belongs to another — a part-owner, or a landlord/tenant (a Turner-type situation).</p>
+      <div class="cases-lbl">Key case</div>
+      <div class="case"><b>Denton</b> <span>— it is NOT simple criminal damage to damage your own sole property ("it is not an offence for a man to set light to his own property"). Owner's consent is a defence (s.5(2)).</span></div>
+      <div class="trap"><span class="lbl">Trap</span>For SIMPLE damage, "belonging to another" is essential — but for AGGRAVATED it isn't (step 6).</div>
+    `
+  },
+  {
+    phase: "Simple CD · AR Q3", pclass: "ar",
+    qn: "3", title: "Did D destroy or damage it?",
+    body: `
+      <p>"Destroys" adds nothing to "damages." <b>Damage</b> = any alteration to the physical nature of the property that <b>impairs its value or usefulness</b> — a question of fact.</p>
+      <div class="cases-lbl">Key cases</div>
+      <div class="case"><b>Morphitis v Salmon</b> <span>— a scratch on a scaffold bar isn't damage (no impaired value); but dismantling the barrier could be. Charge precisely.</span></div>
+      <div class="case"><b>Henderson &amp; Battley</b> <span>— dumping rubble on a site = damage (cost/effort to clear).</span></div>
+      <div class="case"><b>Hardman</b> <span>— temporary/remediable can still be damage if it takes effort or expense to undo (water-soluble paint).</span></div>
+      <div class="case"><b>Drake v DPP</b> <span>— wheel-clamping a car held NOT to be damage.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Damage is fact-sensitive — tie the alteration to the object's nature and whether value/usefulness is impaired.</div>
+    `
+  },
+  {
+    phase: "Simple CD · MR Q4", pclass: "mr",
+    qn: "4", title: "Intention or recklessness?",
+    body: `
+      <div class="statute"><span class="lbl">s.1(1)</span>
+      <em>intending</em> to destroy/damage such property, OR being <em>reckless</em> as to whether such property would be destroyed/damaged.</div>
+      <p>Intention = general meaning (aim, or foresight of virtual certainty). Recklessness is <b>subjective</b> since <b>R v G [2003]</b> — D recognised a risk and unreasonably went on to take it. Closing your mind to an obvious risk counts (Parker; Booth v CPS).</p>
+      <div class="cases-lbl">The key point</div>
+      <div class="case"><b>Smith [1974]</b> <span>— mens rea must cover EVERY actus reus element, including "belonging to another." A tenant who believed the wiring he'd installed was his own had no MR as to another's property → not guilty.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>The MR must attach to "belonging to another" too. A genuine belief it's your own property defeats the charge — that's Smith.</div>
+    `
+  },
+  {
+    phase: "Lawful excuse · s.5", pclass: "excuse",
+    title: "Is there a lawful excuse?",
+    body: `
+      <div class="statute"><span class="lbl">s.5</span>
+      Lawful excuse if D believed (a) the person entitled to consent had/would consent; or (b) they acted to <em>protect property or an interest</em>, believing it was in immediate need of protection and the means reasonable. s.5(3): an honest belief need NOT be reasonable.</div>
+      <div class="cases-lbl">s.5(2)(a) — belief in consent</div>
+      <div class="case"><b>Jaggard v Dickinson</b> <span>— even a drunken honest belief in consent counts (s.5(3) looks at the belief's existence, not its soundness).</span></div>
+      <div class="case"><b>Blake v DPP</b> <span>— God is not a person who can consent.</span></div>
+      <div class="cases-lbl">s.5(2)(b) — protecting property</div>
+      <div class="case"><b>Hunt</b> <span>— fire to expose a faulty alarm: NOT a lawful excuse (not the direct purpose of protecting property).</span></div>
+      <div class="case"><b>Chamberlain v Lindon</b> <span>— knocking down a wall blocking a right of way: lawful excuse.</span></div>
+      <div class="case"><b>AG's Ref No.1 of 2022 (Colston)</b> <span>— ECHR Arts 9/10/11 don't protect violent/non-peaceful protest damage; prosecuting significant damage isn't disproportionate even if "peaceful."</span></div>
+      <div class="trap"><span class="lbl">Trap (big)</span>s.5 applies to SIMPLE criminal damage only — NOT to aggravated (s.1(2)). Don't run it against the aggravated offence.</div>
+    `
+  },
+  {
+    phase: "Aggravated · s.1(2)", pclass: "aggravated",
+    title: "Aggravated criminal damage",
+    body: `
+      <div class="statute"><span class="lbl">s.1(2)</span>
+      Destroy/damage property (own OR another's), (a) intending/reckless as to damage, AND (b) intending/reckless as to <em>endangering the life of another by the damage</em>.</div>
+      <p>A <b>hybrid</b> offence — property + person. Core case is dangerous arson. Max <b>life</b>.</p>
+      <div class="cases-lbl">Key points</div>
+      <div class="case"><b>AG's Ref No 50 of 2005</b> <span>— set fire to a hostel room hoping to be rehoused; reckless as to endangering life → aggravated arson.</span></div>
+      <div class="case"><b>Two differences from simple</b> <span>— (1) the property need NOT belong to another; (2) the extra life-endangerment element.</span></div>
+      <div class="case"><b>R v Steer</b> <span>— the danger to life must derive from the DAMAGE, not merely from D's act. Shots through a window: danger came from the bullets, not the damaged window → not aggravated.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Check the risk to life flows from the damaged property itself — that's the Steer point the syllabus flags.</div>
+    `
+  },
+  {
+    phase: "Arson · s.1(3)", pclass: "arson",
+    title: "Is it arson?",
+    body: `
+      <div class="statute"><span class="lbl">s.1(3)</span>
+      Criminal damage caused <em>by fire</em> is charged as arson.</div>
+      <p>Arson isn't a separate offence — it's simple or aggravated criminal damage <b>committed by fire</b>. The difference that matters is sentence: max <b>life</b> (against 10 years for non-fire simple damage).</p>
+      <p>So whenever fire is involved, frame it as arson, then run the same simple/aggravated analysis underneath.</p>
+      <div class="trap"><span class="lbl">Trap</span>Don't treat arson as its own set of elements — it's ordinary criminal damage plus fire.</div>
+    `
+  },
+  {
+    phase: "Conclude", pclass: "conclude",
+    title: "Conclude — simple vs aggravated",
+    body: `
+      <p>State a finding on each element, then nail the distinctions:</p>
+      <div class="case"><b>Simple (s.1(1))</b> <span>— property must belong to ANOTHER; max 10 years; s.5 lawful excuse available.</span></div>
+      <div class="case"><b>Aggravated (s.1(2))</b> <span>— property can be your OWN; extra life-endangerment (from the damage); max life; s.5 lawful excuse NOT available.</span></div>
+      <div class="case"><b>Arson (s.1(3))</b> <span>— either offence, by fire; max life.</span></div>
+      <div class="statute"><span class="lbl">Module tip</span>In multi-part questions, give each scenario roughly <em>equal length and detail</em>.</div>
+    `
+  },
+  {
+    phase: "Now apply it", pclass: "apply",
+    title: "Apply it — and self-check",
+    body: `
+      <p>Run the process on your guide's Study Task 1 prompts:</p>
+      <div class="scenario"><b>Henderson &amp; Battley</b> — why was dumping 30 lorry-loads of rubble on a building site criminal damage?</div>
+      <div class="scenario"><b>Drake v DPP</b> — do you agree (with Smith &amp; Hogan) that wheel-clamping should count as damage, contrary to the decision?</div>
+      <p>And note as many examples of "damage" from the chapter as you can. Then test yourself against the topic's learning outcomes. No answers here — that's your work.</p>
+    `
+  }
+];
+
+let current = 0;
+const cardEl = document.getElementById('card');
+const dotsEl = document.getElementById('dots');
+const counterEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+function buildDots() {
+  dotsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1));
+    b.addEventListener('click', () => { current = i; render(); });
+    dotsEl.appendChild(b);
+  });
+}
+
+function render() {
+  const s = steps[current];
+  cardEl.innerHTML =
+    '<span class="phase ' + s.pclass + '">' + s.phase + '</span>' +
+    '<h2>' + (s.qn ? '<span class="qn">Q' + s.qn + '.</span>' : '') + s.title + '</h2>' +
+    s.body;
+  Array.from(dotsEl.children).forEach((d, i) => {
+    d.className = 'dot' + (i === current ? ' active' : (i < current ? ' done' : ''));
+  });
+  counterEl.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === steps.length - 1;
+  cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+prevBtn.addEventListener('click', () => { if (current > 0) { current--; render(); } });
+nextBtn.addEventListener('click', () => { if (current < steps.length - 1) { current++; render(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' && current < steps.length - 1) { current++; render(); }
+  if (e.key === 'ArrowLeft' && current > 0) { current--; render(); }
+});
+
+buildDots();
+render();
+</script>
+
+</body>
+</html>

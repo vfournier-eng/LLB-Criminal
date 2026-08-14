@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud &amp; Making Off — The Thinking Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --green: #4a6741;
+    --green-light: #e8eee3;
+    --blue: #2e5f7e;
+    --blue-light: #e3ecf2;
+    --purple: #6b4a7e;
+    --purple-light: #f0e8f3;
+    --sienna: #7a5230;
+    --sienna-light: #efe4d3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 1.8rem 2rem 1.5rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .header .subtitle {
+    font-size: 0.82rem; opacity: 0.7; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .stage { max-width: 740px; margin: 0 auto; padding: 1.5rem; }
+
+  .dots { display: flex; justify-content: center; gap: 0.45rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--border); cursor: pointer; border: none; padding: 0;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .dot:hover { transform: scale(1.25); }
+  .dot.active { background: var(--accent); transform: scale(1.25); }
+  .dot.done { background: var(--gold); }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    padding: 1.8rem 2rem;
+    min-height: 360px;
+  }
+  .phase {
+    display: inline-block;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 600; padding: 4px 12px; border-radius: 4px; margin-bottom: 0.9rem;
+  }
+  .phase.start    { background: var(--gold-light); color: var(--gold); }
+  .phase.route    { background: #e3e6ee; color: var(--ink); }
+  .phase.ar       { background: var(--green-light); color: var(--green); }
+  .phase.mr       { background: var(--accent-light); color: var(--accent); }
+  .phase.alt      { background: var(--purple-light); color: var(--purple); }
+  .phase.services { background: var(--blue-light); color: var(--blue); }
+  .phase.making   { background: var(--sienna-light); color: var(--sienna); }
+  .phase.conclude { background: #e3e6ee; color: var(--ink); }
+  .phase.apply    { background: var(--accent); color: var(--parchment); }
+
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem; font-weight: 700; color: var(--ink);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .card h2 .qn { color: var(--accent); margin-right: 0.4rem; }
+
+  .card p { margin-bottom: 0.9rem; font-size: 1.0rem; }
+
+  .statute {
+    background: #faf8f4; border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem; margin: 0.6rem 0 1rem; border-radius: 0 4px 4px 0; font-size: 0.9rem;
+  }
+  .statute .lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+    font-weight: 600; display: block; margin-bottom: 0.25rem;
+  }
+  .statute em { font-style: italic; }
+
+  .cases-lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold);
+    font-weight: 600; margin: 0.9rem 0 0.4rem;
+  }
+  .case { font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .case b { color: var(--ink); font-weight: 600; }
+  .case span { color: var(--muted); }
+
+  .route-item { font-size: 0.93rem; margin-bottom: 0.5rem; padding-left: 0.9rem; border-left: 2px solid var(--border); }
+  .route-item b { color: var(--ink); }
+
+  .trap {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    padding: 0.6rem 1rem; margin-top: 1rem; border-radius: 0 4px 4px 0; font-size: 0.88rem;
+  }
+  .trap .lbl {
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    font-weight: 600; display: block; margin-bottom: 0.2rem;
+  }
+
+  .scenario {
+    background: #faf8f4; border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.7rem 1rem; margin-bottom: 0.7rem; font-size: 0.9rem;
+  }
+  .scenario b { color: var(--accent); }
+
+  .controls {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.4rem;
+  }
+  .btn {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--parchment); cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .counter { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  @media (max-width: 560px) {
+    .card { padding: 1.3rem 1.2rem; }
+    .card h2 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Fraud &amp; Making Off — The Thinking Process</h1>
+  <div class="subtitle">Route the offence, then run its elements · Fraud Act 2006 · Theft Act 1978 s.3</div>
+</div>
+
+<div class="stage">
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"></div>
+  <div class="controls">
+    <button class="btn ghost" id="prev">‹ Back</button>
+    <span class="counter" id="counter"></span>
+    <button class="btn" id="next">Next ›</button>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    phase: "Start here", pclass: "start",
+    title: "Start with the map",
+    body: `
+      <p>Topic 13 isn't one offence — it's a <b>family</b>. First identify the dishonest financial wrongdoing, then pick the route.</p>
+      <div class="statute"><span class="lbl">The offences</span>
+      <b>Fraud Act 2006, s.1</b> — one fraud offence, committed three ways: <em>s.2</em> false representation, <em>s.3</em> failure to disclose, <em>s.4</em> abuse of position (max 10 years).<br>
+      <b>s.11 FA 2006</b> — obtaining services dishonestly.<br>
+      <b>s.3 Theft Act 1978</b> — making off without payment.</div>
+      <p>The key shift from the old deception law: fraud now targets <b>D's conduct and intention — not V's reaction.</b> No need for V to rely on, act on, or even receive the representation.</p>
+    `
+  },
+  {
+    phase: "Routing", pclass: "route",
+    title: "Which offence fits?",
+    body: `
+      <p>Match the facts to a route — then run that offence's elements:</p>
+      <div class="route-item">A false statement or impression, made to gain or cause loss? → <b>Fraud by false representation (s.2).</b> Start here.</div>
+      <div class="route-item">A <b>legal</b> duty to disclose, breached by silence? → <b>s.3</b> — but only as a fallback to s.2.</div>
+      <div class="route-item">Abuse of a position of trust over another's finances? → <b>s.4</b>.</div>
+      <div class="route-item">A service obtained without paying? → <b>s.11</b> obtaining services dishonestly.</div>
+      <div class="route-item">Left the spot without paying for goods/services already supplied? → <b>s.3 TA 1978</b> making off.</div>
+      <div class="trap"><span class="lbl">Hierarchy</span>s.2 before s.3. Making off is the offence of <em>last resort</em> — only when theft, fraud or s.11 are hard to prove.</div>
+    `
+  },
+  {
+    phase: "Fraud s.2 · Q1", pclass: "ar",
+    qn: "1", title: "Is there a representation?",
+    body: `
+      <div class="statute"><span class="lbl">s.2(3)–(5)</span>
+      Any representation as to <em>fact or law</em>, including a <em>state of mind</em> (D's or another's). Express or implied; by words or conduct; or to a machine (s.2(5)).</div>
+      <p>The single most important skill: pin the <b>exact representation</b>. Ask — <em>"what false impression is D making to defraud V?"</em></p>
+      <div class="cases-lbl">Forms it can take</div>
+      <div class="case"><b>By conduct</b> <span>— painting over rust on a car.</span></div>
+      <div class="case"><b>Implied</b> <span>— "I bank with Coutts" implies "I am rich."</span></div>
+      <div class="case"><b>State of mind</b> <span>— "I'll pay you back" represents an intention to repay.</span></div>
+      <div class="case"><b>To a machine</b> <span>— phishing; a foreign coin in a meter ("this is a £1 coin").</span></div>
+      <div class="case"><b>Silence (Rai)</b> <span>— normally NOT a representation, EXCEPT (i) a duty to disclose, or (ii) circumstances change so an earlier true statement is now false.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Name ONE representation precisely. "He was dishonest" earns nothing — identify the statement/impression.</div>
+    `
+  },
+  {
+    phase: "Fraud s.2 · Q2", pclass: "ar",
+    qn: "2", title: "Is the representation false?",
+    body: `
+      <div class="statute"><span class="lbl">s.2(2)</span>
+      False if (a) it is <em>untrue or misleading</em>, AND (b) D <em>knows it is, or might be</em>, untrue or misleading.</div>
+      <p>Very wide — it catches D who believes the statement true but knows it <em>might</em> not be, or might mislead. Then do the second key skill: <b>explain why it is false.</b></p>
+      <p>Remember: fraud is complete the moment the false representation is <b>made</b>. It need not be communicated, believed, or acted on — the phisher commits it on typing.</p>
+      <div class="trap"><span class="lbl">Trap</span>Don't just assert falsity. Show what makes it untrue/misleading, and that D knew it was or might be.</div>
+    `
+  },
+  {
+    phase: "Fraud s.2 · Q3 (MR)", pclass: "mr",
+    qn: "3", title: "Did D intend to make a gain or cause loss?",
+    body: `
+      <div class="statute"><span class="lbl">s.2(1)(b) + s.5</span>
+      Intend, by the representation, to <em>make a gain</em> (self/another), <em>cause loss</em> (to another), or <em>expose another to a risk of loss</em>. Gain/loss = money or property; temporary or permanent; gain includes <em>keeping</em> what you have.</div>
+      <p>Intention = purpose or knowledge of virtual certainty (as in theft).</p>
+      <div class="cases-lbl">Four shapes</div>
+      <div class="case"><b>Gain for self</b> <span>— the usual case.</span></div>
+      <div class="case"><b>Gain for another</b> <span>— a false reference to land someone a loan.</span></div>
+      <div class="case"><b>Cause loss</b> <span>— Janice's false hotdog ad: purely destructive intent.</span></div>
+      <div class="case"><b>Expose to risk of loss (Allsop)</b> <span>— false figures on a mortgage form; lender risks default.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>The gain/loss must be in <em>money or property</em>. Promising marriage to obtain sex isn't fraud — no financial gain.</div>
+    `
+  },
+  {
+    phase: "Fraud s.2 · Q4 (MR)", pclass: "mr",
+    qn: "4", title: "Was D dishonest?",
+    body: `
+      <p>Dishonesty here is <b>Ivey only</b>. And here is the crucial difference from theft:</p>
+      <div class="statute"><span class="lbl">No s.2 Theft Act gate</span>
+      The Fraud Act has <em>no</em> equivalent to s.2 of the Theft Act 1968. So a belief that one is legally entitled does NOT automatically acquit — it is a matter for the jury under Ivey (<b>Woolven</b>).</div>
+      <p>Run Ivey straight: (i) D's actual belief about the facts; (ii) dishonest by the standards of ordinary decent people.</p>
+      <div class="trap"><span class="lbl">Trap (big)</span>Do not import the s.2(1) Theft Act gate into fraud. There is no off-switch here — go directly to Ivey.</div>
+    `
+  },
+  {
+    phase: "Fraud s.3 · fallback", pclass: "alt",
+    title: "Failure to disclose information (s.3)",
+    body: `
+      <div class="statute"><span class="lbl">s.3</span>
+      D <em>dishonestly fails to disclose</em> information he is under a <em>legal duty</em> to disclose, intending to make a gain or cause/expose to a loss.</div>
+      <p>Use s.3 <b>only as a fallback</b> — after concluding s.2 doesn't apply and saying why. (The silence is usually itself a representation under s.2.)</p>
+      <p>The duty must be <b>legal, not moral</b> — arising from statute, a contract of utmost good faith (insurance), the contract's terms, trade custom, or a fiduciary relationship. (An art dealer buying a bargain at a car-boot sale owes only a moral duty — no offence.)</p>
+      <p>Mens rea: same as s.2 — intent to gain/cause loss + Ivey dishonesty.</p>
+      <div class="trap"><span class="lbl">Trap</span>Never jump straight to s.3. Examiners penalise it. Analyse s.2 first, then offer s.3 as the stated alternative.</div>
+    `
+  },
+  {
+    phase: "Fraud s.4", pclass: "alt",
+    title: "Abuse of position (s.4)",
+    body: `
+      <div class="statute"><span class="lbl">s.4</span>
+      D occupies a position in which he is expected to <em>safeguard, or not act against, another's financial interests</em>; <em>dishonestly abuses</em> it (an omission can suffice, s.4(2)); intending to gain/cause loss.</div>
+      <p>The positions: trustee/beneficiary, director/company, professional/client, agent/principal, employee/employer, partners — sometimes a family or voluntary context.</p>
+      <p>Mens rea: same as s.2 — intent + Ivey dishonesty.</p>
+      <div class="trap"><span class="lbl">Trap</span>This needs a relationship of trust over another's finances — not just any dishonest act.</div>
+    `
+  },
+  {
+    phase: "Obtaining services · s.11", pclass: "services",
+    title: "Obtaining services dishonestly (s.11)",
+    body: `
+      <div class="statute"><span class="lbl">s.11</span>
+      D <em>obtains services</em> (a) by a <em>dishonest act</em>, where they are made available on the basis that payment is/will be made, (b) without paying in full, (c) knowing payment is expected and intending not to pay.</div>
+      <p>Two differences from fraud: (1) <b>any dishonest act</b> counts, not just a representation; but (2) the service must <b>actually be obtained</b> — a result is required. Where a representation is used, you can charge either.</p>
+      <div class="cases-lbl">Examples</div>
+      <div class="case"><b>Caught by s.11</b> <span>— sneaking into a cinema; a haircut without paying; parking with no ticket.</span></div>
+      <div class="case"><b>NOT s.11</b> <span>— a neighbour mows your lawn for free (Illustration 10): no payment basis.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>No service actually obtained → no s.11 (unlike fraud, which is complete on the representation alone).</div>
+    `
+  },
+  {
+    phase: "Making off · s.3 TA 1978", pclass: "making",
+    title: "Making off without payment (s.3 TA 1978)",
+    body: `
+      <div class="statute"><span class="lbl">s.3 Theft Act 1978</span>
+      Knowing that <em>payment on the spot</em> is required/expected, D <em>dishonestly makes off</em> without paying, with intent to avoid payment of the amount due.</div>
+      <p>The offence of <b>last resort</b> — for when theft, fraud or s.11 are hard to prove.</p>
+      <div class="cases-lbl">Actus reus — "from the spot"</div>
+      <div class="case"><b>McDavitt / Moberly v Alsop</b> <span>— made off from the spot where payment is due (the restaurant; the train).</span></div>
+      <div class="case"><b>Wilkinson</b> <span>— payment must be legally due (a taxi fare isn't, if D isn't taken to the destination).</span></div>
+      <div class="case"><b>Vincent</b> <span>— a permitted departure procured by deception isn't "making off" — charge fraud instead.</span></div>
+      <div class="case"><b>s.3(3)</b> <span>— no offence if the supply is contrary to law or payment isn't legally enforceable.</span></div>
+      <div class="cases-lbl">Mens rea</div>
+      <div class="case"><b>Allen</b> <span>— intent must be to <em>permanently</em> avoid payment; temporary embarrassment + intent to pay later is NOT the offence.</span></div>
+      <div class="trap"><span class="lbl">Trap</span>Don't lead with making off where theft/fraud/s.11 fit — and never forget Allen's permanent-default requirement.</div>
+    `
+  },
+  {
+    phase: "Conclude", pclass: "conclude",
+    title: "Conclude — and respect the hierarchy",
+    body: `
+      <p>State which offence(s) are made out, element by element. Three things the examiners reward:</p>
+      <p><b>1.</b> For fraud, always do the two-step skill: <em>name the representation</em>, then <em>explain why it's false.</em></p>
+      <p><b>2.</b> s.2 before s.3 — the non-disclosure is usually itself a representation; only use s.3 as a stated fallback.</p>
+      <p><b>3.</b> Making off is the last resort — only where theft/fraud/s.11 are hard to prove.</p>
+      <div class="statute"><span class="lbl">Module tip</span>In multi-part questions, give each scenario roughly <em>equal length and detail</em>.</div>
+    `
+  },
+  {
+    phase: "Now apply it", pclass: "apply",
+    title: "Apply it — and self-check",
+    body: `
+      <p>Run the routing and elements on your guide's <b>Study Tasks 1–6</b>. The flagship multi-offence one is Study Task 6 (Yuri):</p>
+      <div class="scenario"><b>Yuri</b> swaps a £50 price tag for one marked £30 and pays the lower price. He then buys a DVD with a £10 note, is mistakenly given change for £20, realises once outside, and keeps it.</div>
+      <p>Work the tag-swap as <em>both</em> theft and fraud; the wrong change as theft; and only then ask whether there's a making off. No answers here — that's your work.</p>
+      <p>Then test yourself against the guide's <b>"Am I ready to move on?"</b> list (18 points). If you can do them without notes, you're ready.</p>
+    `
+  }
+];
+
+let current = 0;
+const cardEl = document.getElementById('card');
+const dotsEl = document.getElementById('dots');
+const counterEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+function buildDots() {
+  dotsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1));
+    b.addEventListener('click', () => { current = i; render(); });
+    dotsEl.appendChild(b);
+  });
+}
+
+function render() {
+  const s = steps[current];
+  cardEl.innerHTML =
+    '<span class="phase ' + s.pclass + '">' + s.phase + '</span>' +
+    '<h2>' + (s.qn ? '<span class="qn">Q' + s.qn + '.</span>' : '') + s.title + '</h2>' +
+    s.body;
+  Array.from(dotsEl.children).forEach((d, i) => {
+    d.className = 'dot' + (i === current ? ' active' : (i < current ? ' done' : ''));
+  });
+  counterEl.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === steps.length - 1;
+  cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+prevBtn.addEventListener('click', () => { if (current > 0) { current--; render(); } });
+nextBtn.addEventListener('click', () => { if (current < steps.length - 1) { current++; render(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' && current < steps.length - 1) { current++; render(); }
+  if (e.key === 'ArrowLeft' && current > 0) { current--; render(); }
+});
+
+buildDots();
+render();
+</script>
+
+</body>
+</html>

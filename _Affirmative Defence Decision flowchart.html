@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affirmative Defences — Decision Flowchart</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --selfdef: #2e5f7e;
+    --selfdef-light: #e3ecf2;
+    --duress: #8a5a2b;
+    --duress-light: #f3e9dc;
+    --necessity: #4a6741;
+    --necessity-light: #e8eee3;
+    --none: #8b2332;
+    --none-light: #f2e3e6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px);
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.5rem; position: relative;
+  }
+  .header .subtitle {
+    font-size: 1rem; font-weight: 300; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase; position: relative;
+  }
+
+  .intro {
+    max-width: 740px; margin: 2.5rem auto 1rem; padding: 0 2rem;
+    font-size: 1.05rem; color: var(--muted); text-align: center;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700; color: var(--ink);
+    margin: 2.5rem 0 0.3rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border);
+  }
+  .section-intro { font-size: 0.95rem; color: var(--muted); margin: 0.7rem 0 1.4rem; font-style: italic; }
+
+  /* ---------- Interactive walker ---------- */
+  .walker {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 2rem 1.8rem; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-bottom: 1rem;
+    min-height: 280px; display: flex; flex-direction: column;
+  }
+
+  .step-counter {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+  }
+
+  .question {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+    line-height: 1.35; margin-bottom: 0.4rem; color: var(--ink);
+  }
+  .question-hint { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.6rem; }
+
+  .options { display: flex; flex-direction: column; gap: 0.7rem; margin-top: auto; }
+
+  .opt {
+    text-align: left; background: #faf8f4; border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.9rem 1.2rem; font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.98rem; font-weight: 400; color: var(--ink); cursor: pointer;
+    transition: all 0.18s ease; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .opt:hover { background: var(--gold-light); border-color: var(--gold); transform: translateX(3px); }
+  .opt .opt-mark {
+    font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.1rem;
+    color: var(--gold); flex-shrink: 0; width: 1.2rem; text-align: center;
+  }
+
+  /* ---------- Result card ---------- */
+  .result { display: none; }
+  .result.show { display: block; }
+
+  .result-banner {
+    border-radius: 8px; padding: 1.3rem 1.6rem; margin-bottom: 1.2rem; color: #fff;
+  }
+  .result-banner .verdict-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.85; margin-bottom: 0.3rem;
+  }
+  .result-banner .verdict {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1;
+  }
+  .ban-selfdef { background: var(--selfdef); }
+  .ban-duress { background: var(--duress); }
+  .ban-necessity { background: var(--necessity); }
+  .ban-none { background: var(--none); }
+
+  .result-body { font-size: 0.95rem; }
+  .result-body p { margin-bottom: 0.8rem; }
+  .result-body .label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+    color: var(--gold); margin: 1rem 0 0.4rem;
+  }
+  .result-body ul { margin: 0 0 0.6rem 1.1rem; }
+  .result-body li { margin-bottom: 0.35rem; font-size: 0.92rem; }
+  .cases { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+  .controls { margin-top: 1.4rem; display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--ink); transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--gold-light); border-color: var(--gold); }
+  .btn-primary { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+  .btn-primary:hover { background: #2c2c4a; }
+
+  .breadcrumb {
+    font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; min-height: 1.2rem; line-height: 1.5;
+  }
+  .breadcrumb span { color: var(--ink); }
+  .breadcrumb .arr { color: var(--gold); margin: 0 0.35rem; }
+
+  /* ---------- Static full map ---------- */
+  .map-wrap { overflow-x: auto; padding-bottom: 0.5rem; }
+  .map { min-width: 640px; }
+
+  .map-node {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.9rem 1.2rem; margin: 0 auto; max-width: 560px; text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
+  }
+  .map-q { font-weight: 600; font-size: 0.95rem; }
+  .map-q .qnum {
+    font-family: 'Cormorant Garamond', serif; color: var(--gold); font-weight: 700; margin-right: 0.4rem;
+  }
+
+  .map-branches { display: flex; justify-content: center; gap: 1.5rem; margin: 0.5rem 0; flex-wrap: wrap; }
+  .map-branch { font-size: 0.8rem; color: var(--muted); text-align: center; }
+  .map-branch .ans { font-weight: 600; color: var(--ink); }
+
+  .connector { width: 2px; height: 1.3rem; background: var(--border); margin: 0 auto; }
+
+  .map-result {
+    border-radius: 8px; padding: 0.7rem 1rem; color: #fff; font-weight: 600; font-size: 0.92rem;
+    text-align: center; display: inline-block;
+  }
+  .row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0; }
+  .yes-label { font-size: 0.75rem; font-weight: 600; color: var(--necessity); text-transform: uppercase; letter-spacing: 0.08em; }
+  .no-label { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ---------- Survivable future sidebar ---------- */
+  .keybox {
+    background: var(--ink); color: var(--parchment); border-radius: 8px; padding: 1.4rem 1.8rem; margin: 1.5rem 0;
+  }
+  .keybox h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.8rem; opacity: 0.9; }
+  .keybox p { font-size: 0.92rem; opacity: 0.88; margin-bottom: 0.6rem; }
+  .keybox strong { color: #e8c97a; font-weight: 600; }
+
+  /* ---------- Worked examples ---------- */
+  .ex {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.3rem; margin-bottom: 0.9rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .ex-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .ex-num {
+    font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.1rem; color: var(--gold);
+  }
+  .ex-tag {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+    padding: 3px 10px; border-radius: 3px; color: #fff;
+  }
+  .tag-selfdef { background: var(--selfdef); }
+  .tag-duress { background: var(--duress); }
+  .tag-necessity { background: var(--necessity); }
+  .tag-none { background: var(--none); }
+  .ex-facts { font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .ex-why { font-size: 0.85rem; color: var(--muted); }
+  .ex-why b { color: var(--ink); font-weight: 600; }
+
+  .footer {
+    text-align: center; padding: 2rem; font-size: 0.82rem; color: var(--muted);
+    border-top: 1px solid var(--border); max-width: 740px; margin: 2rem auto 0;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.7rem; }
+    .walker { padding: 1.4rem 1.2rem; }
+    .question { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Affirmative Defences</h1>
+  <div class="subtitle">A Decision Flowchart for Problem Questions</div>
+</div>
+
+<p class="intro">
+  Work through the questions in order. Each one narrows the field until you reach the defence (or discover none applies). The logic mirrors how you should triage an affirmative-defence problem in the exam.
+</p>
+
+<div class="container">
+
+  <!-- INTERACTIVE WALKER -->
+  <div class="section-heading">Walk it through</div>
+  <p class="section-intro">Answer the questions about what D actually did. Tap an option to advance.</p>
+
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <div class="walker" id="walker">
+    <!-- question view -->
+    <div id="question-view">
+      <div class="step-counter" id="step-counter">Question 1 of up to 4</div>
+      <div class="question" id="question-text"></div>
+      <div class="question-hint" id="question-hint"></div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <!-- result view -->
+    <div class="result" id="result-view">
+      <div class="result-banner" id="result-banner">
+        <div class="verdict-label">The defence to consider is</div>
+        <div class="verdict" id="result-verdict"></div>
+      </div>
+      <div class="result-body" id="result-body"></div>
+      <div class="controls">
+        <button class="btn btn-primary" onclick="restart()">↺ Start over</button>
+        <button class="btn" onclick="stepBack()">← Back one step</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATIC FULL MAP -->
+  <div class="section-heading">The whole map at a glance</div>
+  <p class="section-intro">The same logic as a single decision tree — useful for revision once the routing is familiar.</p>
+
+  <div class="map-wrap">
+    <div class="map">
+      <div class="map-node">
+        <div class="map-q"><span class="qnum">1</span>Was D's force aimed AT the person posing the threat (the wrongdoer)?</div>
+      </div>
+      <div class="connector"></div>
+      <div class="row">
+        <span class="yes-label">Yes →</span>
+        <span class="map-result ban-selfdef">Self-defence / private defence</span>
+      </div>
+      <div class="row"><span class="no-label">No ↓</span></div>
+
+      <div class="map-node">
+        <div class="map-q"><span class="qnum">2</span>Did another PERSON coerce D by demanding a specific crime ("do this or else")?</div>
+      </div>
+      <div class="connector"></div>
+      <div class="row">
+        <span class="yes-label">Yes →</span>
+        <span class="map-result ban-duress">Duress by threats</span>
+      </div>
+      <div class="row"><span class="no-label">No ↓ (pressure came from the situation)</span></div>
+
+      <div class="map-node">
+        <div class="map-q"><span class="qnum">3</span>Did D's act sacrifice or harm an INNOCENT (someone posing no threat)?</div>
+      </div>
+      <div class="connector"></div>
+      <div class="row">
+        <span class="no-label">No (victimless escape) →</span>
+        <span class="map-result ban-duress">Duress of circumstances</span>
+      </div>
+      <div class="row"><span class="yes-label">Yes ↓ (an innocent was harmed)</span></div>
+
+      <div class="map-node">
+        <div class="map-q"><span class="qnum">4</span>Did the act produce a NET greater good — more harm avoided than inflicted, or was the victim doomed anyway?</div>
+      </div>
+      <div class="connector"></div>
+      <div class="row" style="gap:1.5rem;">
+        <span><span class="yes-label">Yes →</span> <span class="map-result ban-necessity">Necessity</span></span>
+        <span><span class="no-label">No →</span> <span class="map-result ban-none">None</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY DISTINCTION -->
+  <div class="keybox">
+    <h3>The test that separates Necessity from "None"</h3>
+    <p>Both can involve sacrificing one innocent. The hinge is: <strong>did D's act deprive the victim of a survivable future?</strong></p>
+    <p>If the victim was <strong>already doomed</strong> (the drowning woman on the sinking staircase; the passengers on the plane about to hit the building), sacrificing them costs no survivable life and may save others — the balance of evils favours acting. → <strong>Necessity</strong>.</p>
+    <p>If the victim was <strong>safe</strong> and D's act <em>created</em> their death merely to save D's own skin (the people safely waiting on the central reservation), D has destroyed a survivable life with no net gain — the <em>Dudley and Stephens</em> bar applies. → <strong>None</strong>.</p>
+  </div>
+
+  <!-- WORKED EXAMPLES -->
+  <div class="section-heading">The five quiz scenarios, mapped</div>
+  <p class="section-intro">Each one traced to its answer through the questions above.</p>
+
+  <div class="ex">
+    <div class="ex-head">
+      <span class="ex-num">1</span>
+      <span class="ex-tag tag-none">None</span>
+    </div>
+    <div class="ex-facts">D pushes people off a central reservation (where they were safely waiting) to their deaths so a lorry hits them instead of him.</div>
+    <div class="ex-why"><b>Q1 No</b> (force not aimed at a threat — the victims posed no danger). <b>Q2 No</b> (no person commanding). <b>Q3 Yes</b> (innocents harmed). <b>Q4 No</b> — the victims were <em>safe</em>; D destroyed survivable lives merely to save his own. No favourable balance → <em>Dudley and Stephens</em> bar. Self-defence fails (no threat from them), duress is barred from murder, necessity fails the balance. <b>None.</b></div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">
+      <span class="ex-num">2</span>
+      <span class="ex-tag tag-necessity">Necessity</span>
+    </div>
+    <div class="ex-facts">On a sinking ship's staircase, D throws the frozen woman to her death (she would drown regardless) to escape and save himself.</div>
+    <div class="ex-why"><b>Q1 No</b>, <b>Q2 No</b>, <b>Q3 Yes</b> (an innocent is sacrificed), <b>Q4 Yes</b> — she was <em>doomed anyway</em>, so the act costs no survivable life while saving D. Balance of evils favours acting (Re A). <b>Necessity.</b></div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">
+      <span class="ex-num">3</span>
+      <span class="ex-tag tag-necessity">Necessity</span>
+    </div>
+    <div class="ex-facts">An RAF jet shoots down a hijacked passenger plane about to be flown into a 30-storey office block; all aboard are killed.</div>
+    <div class="ex-why"><b>Q3 Yes</b> (innocent passengers killed), <b>Q4 Yes</b> — they were doomed once the plane was a missile, and far more lives in the building are saved. Clear net greater good. <b>Necessity</b> (justification; lesser of two evils).</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">
+      <span class="ex-num">4</span>
+      <span class="ex-tag tag-selfdef">Self-defence</span>
+    </div>
+    <div class="ex-facts">Adam makes threatening gestures at Eve; when the lights change she drives at him, clipping his thigh.</div>
+    <div class="ex-why"><b>Q1 Yes</b> — Eve directs force <em>at the wrongdoer</em> posing the threat. Using a car as force keeps it within private defence (Riddell), not duress of circumstances. <b>Self-defence.</b></div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">
+      <span class="ex-num">5</span>
+      <span class="ex-tag tag-duress">Duress by threats</span>
+    </div>
+    <div class="ex-facts">Adam threatens to rape Eve unless she falsely tells police she was driving; she complies.</div>
+    <div class="ex-why"><b>Q1 No</b>, <b>Q2 Yes</b> — a <em>person</em> (Adam) coerces Eve into a <em>specific crime</em> (perverting the course of justice) by threat. Rape qualifies as the requisite threat (A (RJ)). <b>Duress by threats.</b></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  LA1010 Criminal Law, Topic 11 — Affirmative Defences. A study aid, not legal advice.
+</div>
+
+<script>
+  // ---- Decision tree definition ----
+  const tree = {
+    q1: {
+      counter: "Question 1 of up to 4",
+      text: "Was D's force aimed AT the person posing the threat?",
+      hint: "i.e. directed at the wrongdoer / source of danger, to resist it — not at a bystander, and not just fleeing.",
+      options: [
+        { label: "Yes — D used force against the threat / wrongdoer", short: "Force at the threat", go: "selfdef" },
+        { label: "No — the force was not aimed at the threat", short: "Not aimed at the threat", go: "q2" }
+      ]
+    },
+    q2: {
+      counter: "Question 2 of up to 4",
+      text: "Did another PERSON coerce D by demanding a specific crime?",
+      hint: "\"Do this crime or else.\" A named wrongdoer naming the offence D must commit.",
+      options: [
+        { label: "Yes — a person commanded a specific crime under threat", short: "Person commanded a crime", go: "duress" },
+        { label: "No — the pressure came from the situation itself", short: "Pressure from the situation", go: "q3" }
+      ]
+    },
+    q3: {
+      counter: "Question 3 of up to 4",
+      text: "Did D's act sacrifice or harm an INNOCENT person?",
+      hint: "Someone posing no threat. Driving dangerously, possessing a weapon, or escaping with no victim = no innocent harmed.",
+      options: [
+        { label: "No — the crime was victimless (escape, driving, possession)", short: "Victimless", go: "doc" },
+        { label: "Yes — an innocent was harmed or sacrificed", short: "Innocent harmed", go: "q4" }
+      ]
+    },
+    q4: {
+      counter: "Question 4 of up to 4",
+      text: "Did the act produce a NET greater good?",
+      hint: "More harm avoided than inflicted — OR the victim was already doomed, so no survivable life was lost.",
+      options: [
+        { label: "Yes — net greater good, or the victim was doomed anyway", short: "Net greater good", go: "necessity" },
+        { label: "No — D sacrificed a safe innocent merely to save himself", short: "No favourable balance", go: "none" }
+      ]
+    }
+  };
+
+  const results = {
+    selfdef: {
+      cls: "ban-selfdef",
+      verdict: "Self-defence / Private defence",
+      body: `
+        <p>D used reasonable force <b>against the threat itself</b> — to defend self, another, property, or to prevent crime / make an arrest. Available to all crimes, even murder.</p>
+        <div class="label">Two questions to satisfy</div>
+        <ul>
+          <li><b>Was force necessary?</b> Judged on the facts as D <em>honestly believed</em> them — even a mistaken or unreasonable belief counts (subjective).</li>
+          <li><b>Was the degree reasonable?</b> Judged objectively, but allowing for the heat of the moment. Householders get a more generous "not grossly disproportionate" standard.</li>
+        </ul>
+        <div class="label">Watch for</div>
+        <ul>
+          <li>No duty to retreat — D may stand their ground.</li>
+          <li>Force must be preventive, <em>not</em> retaliatory or to recover property after the fact.</li>
+          <li>Not available if the mistaken belief was caused by voluntary intoxication.</li>
+        </ul>
+        <p class="cases">Key authorities: s.3 CLA 1967; s.76 CJIA 2008; Beckford; Field; Clegg; Martin; Riddell.</p>`
+    },
+    duress: {
+      cls: "ban-duress",
+      verdict: "Duress by threats",
+      body: `
+        <p>A person coerced D into a specific crime by threatening <b>death or serious injury</b> (a credible threat of rape also qualifies). An <em>excuse</em> — a concession to human frailty.</p>
+        <div class="label">The Graham two-limb test</div>
+        <ul>
+          <li>Did D act because he <em>reasonably believed</em> he faced death or serious injury?</li>
+          <li>Would a sober person of reasonable firmness, sharing D's characteristics, have done the same?</li>
+        </ul>
+        <div class="label">Key restrictions (Hasan)</div>
+        <ul>
+          <li>Threat aimed at D or someone close; direct causation; no reasonable evasive action; D must not have voluntarily exposed himself (e.g. joining a gang).</li>
+        </ul>
+        <div class="label">Crucial limit</div>
+        <ul>
+          <li><b>No defence to murder or attempted murder</b> (Howe, Gotts). It <em>is</em> available to conspiracy to murder (Ness).</li>
+        </ul>
+        <p class="cases">Key authorities: Graham; Hasan; Valderrama-Vega; A (RJ); Sharpe; Howe.</p>`
+    },
+    doc: {
+      cls: "ban-duress",
+      verdict: "Duress of circumstances",
+      body: `
+        <p>The <b>situation</b> (not a person's command) compelled D to break the law to escape a threat of death or serious injury. D chooses the crime as the means of escape. Same rules as duress by threats.</p>
+        <div class="label">Features</div>
+        <ul>
+          <li>Usually a victimless crime — dangerous driving, possession — though it can extend to cases where an innocent is incidentally harmed (Petgrave).</li>
+          <li>Requires a threat of death / serious injury and no reasonable evasive action.</li>
+          <li><b>Not a defence to murder.</b></li>
+        </ul>
+        <div class="label">Distinguish from necessity</div>
+        <ul>
+          <li>Duress of circumstances = <em>escaping</em> a threat (excuse). Necessity = actively <em>sacrificing</em> an innocent for a greater good (justification).</li>
+        </ul>
+        <p class="cases">Key authorities: Willer; Conway; Martin (1989); Pommell; Petgrave.</p>`
+    },
+    necessity: {
+      cls: "ban-necessity",
+      verdict: "Necessity",
+      body: `
+        <p>The <b>lesser of two evils</b>. D harmed an innocent, but a net greater good resulted (or the victim was already doomed). A <em>justification</em> — accepted narrowly, mainly in medical contexts, and exceptionally even as a defence to murder.</p>
+        <div class="label">Brooke LJ's three conditions (Re A)</div>
+        <ul>
+          <li>The act was needed to avoid inevitable and irreparable evil;</li>
+          <li>no more was done than reasonably necessary;</li>
+          <li>the evil inflicted was not disproportionate to the evil avoided.</li>
+        </ul>
+        <div class="label">Watch for</div>
+        <ul>
+          <li>Can justify even a death where it is a <em>side-effect</em> of a proper act (Re A) — not a means to an end (contrast Dudley and Stephens).</li>
+          <li>Cannot override the express wishes of a competent patient (St George's; Re C).</li>
+        </ul>
+        <p class="cases">Key authorities: Re A (Conjoined Twins); Re F; Bournewood; Dudley and Stephens (the bar); Perka.</p>`
+    },
+    none: {
+      cls: "ban-none",
+      verdict: "None — no defence applies",
+      body: `
+        <p>D sacrificed a <b>safe innocent merely to save himself</b>, with no favourable balance of evils. This is the conduct the law squarely forbids.</p>
+        <div class="label">Why each defence fails</div>
+        <ul>
+          <li><b>Self-defence:</b> the victim posed no threat to D, so force against them is not defensive.</li>
+          <li><b>Duress / duress of circumstances:</b> barred from murder (Howe), and an innocent was victimised.</li>
+          <li><b>Necessity:</b> fails the balance of evils — one life taken for one saved, and the victim was not doomed. The <em>Dudley and Stephens</em> prohibition: you cannot kill an innocent to save your own skin.</li>
+        </ul>
+        <p>The result is a murder conviction with no affirmative defence. (Coercion, if any, can only be reflected in sentencing — not here, as no person coerced D.)</p>
+        <p class="cases">Key authority: Dudley and Stephens (1884).</p>`
+    }
+  };
+
+  let path = ["q1"]; // stack of node keys visited (questions), result handled separately
+  let crumbAnswers = []; // {short}
+
+  function renderQuestion(key) {
+    const q = tree[key];
+    document.getElementById("question-view").style.display = "block";
+    document.getElementById("result-view").classList.remove("show");
+    document.getElementById("step-counter").textContent = q.counter;
+    document.getElementById("question-text").textContent = q.text;
+    document.getElementById("question-hint").textContent = q.hint;
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    q.options.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = `<span class="opt-mark">${i === 0 ? "✓" : "✗"}</span><span>${o.label}</span>`;
+      b.onclick = () => choose(o);
+      opts.appendChild(b);
+    });
+    renderBreadcrumb();
+  }
+
+  function choose(o) {
+    crumbAnswers.push(o.short);
+    if (tree[o.go]) {
+      path.push(o.go);
+      renderQuestion(o.go);
+    } else {
+      renderResult(o.go);
+    }
+  }
+
+  function renderResult(key) {
+    const r = results[key];
+    document.getElementById("question-view").style.display = "none";
+    const rv = document.getElementById("result-view");
+    rv.classList.add("show");
+    const banner = document.getElementById("result-banner");
+    banner.className = "result-banner " + r.cls;
+    document.getElementById("result-verdict").textContent = r.verdict;
+    document.getElementById("result-body").innerHTML = r.body;
+    renderBreadcrumb(true);
+  }
+
+  function renderBreadcrumb(atResult) {
+    const bc = document.getElementById("breadcrumb");
+    if (crumbAnswers.length === 0) { bc.innerHTML = ""; return; }
+    bc.innerHTML = "Your path: " + crumbAnswers.map(a => `<span>${a}</span>`).join('<span class="arr">→</span>');
+  }
+
+  function restart() {
+    path = ["q1"];
+    crumbAnswers = [];
+    renderQuestion("q1");
+  }
+
+  function stepBack() {
+    // remove last answer; return to last question
+    if (crumbAnswers.length > 0) crumbAnswers.pop();
+    // path holds questions; if we're at a result, path's last entry is the question that produced it
+    const lastQ = path[path.length - 1];
+    renderQuestion(lastQ);
+    // also drop that question from path if there is a previous one and we want true back behaviour
+  }
+
+  // init
+  renderQuestion("q1");
+</script>
+
+</body>
+</html>

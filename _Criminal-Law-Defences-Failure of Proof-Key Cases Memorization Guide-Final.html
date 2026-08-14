@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 10 — Failure of Proof Defences: Key Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --accent: #8b2332;
+    --accent-light: #f2e3e6;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --muted: #6b6b7b;
+    --border: #d4cfc4;
+    --card-bg: #fffdf8;
+    --automatism: #2e5f7e;
+    --automatism-light: #e3ecf2;
+    --insanity: #4a6741;
+    --insanity-light: #e8eee3;
+    --intox: #6b4a7e;
+    --intox-light: #f0e8f3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px
+    );
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .header .subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .intro {
+    max-width: 780px;
+    margin: 2.5rem auto 1rem;
+    padding: 0 2rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .legend {
+    max-width: 780px;
+    margin: 1rem auto 2.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    font-size: 0.92rem;
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .legend strong { margin-right: 0.5rem; }
+
+  .badge {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .badge-automatism { background: var(--automatism-light); color: var(--automatism); }
+  .badge-insanity { background: var(--insanity-light); color: var(--insanity); }
+  .badge-intox { background: var(--intox-light); color: var(--intox); }
+
+  .section-container {
+    max-width: 820px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-intro {
+    font-size: 0.97rem;
+    color: var(--muted);
+    margin: 0.8rem 0 1.5rem;
+    font-style: italic;
+  }
+
+  .narrative {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .narrative strong { font-weight: 600; color: var(--ink); }
+
+  .case-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .case-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.2rem 1.8rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .case-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .case-body { padding: 1.2rem 1.8rem; }
+
+  .case-facts {
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .case-principle {
+    background: #faf8f4;
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 0.8rem;
+  }
+
+  .case-principle .principle-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .exam-tip {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 0.7rem 1rem;
+    font-size: 0.88rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .exam-tip .tip-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .contrast-box {
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 8px;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contrast-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .contrast-col {
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+
+  .contrast-col .col-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    opacity: 0.7;
+  }
+
+  .contrast-col .col-case {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .contrast-col .col-desc {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  .contrast-col.left { border-left: 3px solid #6ab0d4; }
+  .contrast-col.right { border-left: 3px solid #a8c97a; }
+
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.7rem; }
+    .contrast-grid { grid-template-columns: 1fr; }
+    .case-body, .case-header { padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Topic 10 — Failure of Proof Defences</h1>
+  <div class="subtitle">Key Cases: The Story of How the Law Developed</div>
+</div>
+
+<p class="intro">
+  These cases tell three connected stories: how the courts defined involuntary conduct, how they drew the line between automatism and insanity, and how intoxication came to be treated differently depending on whether it was voluntary and what offence was charged.
+</p>
+
+<div class="legend">
+  <strong>Key:</strong>
+  <span class="badge badge-automatism">Automatism</span>
+  <span class="badge badge-insanity">Insanity</span>
+  <span class="badge badge-intox">Intoxication</span>
+</div>
+
+
+<!-- ===================== PART 1: AUTOMATISM ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part One: Automatism</div>
+  <p class="section-intro">The courts needed to establish when conduct is truly involuntary — and what consequences follow.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> The starting point is simple — criminal liability requires a voluntary act. But what counts as involuntary? The courts worked through a series of cases to establish that automatism requires a <em>complete loss of voluntary control</em>, triggered by an <em>external factor</em>. Anything less, and the defence fails. Anything internal, and it becomes insanity instead.
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Hill v Baxter [1958]</span>
+      <span class="badge badge-automatism">Automatism</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A driver blacked out at the wheel and was charged with dangerous driving. His defence of automatism failed on the facts — but the court accepted the principle in a famous passage of <em>obiter dicta</em>: a driver having a stroke, an epileptic fit, or being attacked by a swarm of bees could not truly be said to be "driving" at all.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Voluntariness of action is central to criminal liability, even for strict liability offences. Certain extreme external events may negate the actus reus entirely.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This case gives you the "swarm of bees" imagery — use it when explaining external triggers. Also relevant to the Hennessy reflective activity (unlawful attack scenario).
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Bratty v AG for Northern Ireland [1963]</span>
+      <span class="badge badge-automatism">Automatism</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D strangled a young woman with her stocking during what he claimed was a blackout from psychomotor epilepsy. He pleaded automatism. Lord Denning ruled the condition was a disease of the mind — so the correct verdict was not guilty by reason of insanity, not simple automatism. D was committed indefinitely to a secure mental hospital.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Lord Denning's definition of automatism: "an act done by the muscles without any control by the mind." But where the cause is a disease of the mind, automatism becomes insanity. This case is the gateway between the two defences.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Remember the outcome — D would rather have been convicted than receive the insanity verdict. This illustrates why the insanity/automatism distinction matters so much practically.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Burns v Bidder [1967]</span>
+      <span class="badge badge-automatism">Automatism</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A driver failed to give way to a pedestrian at a crossing because his brakes failed without any fault on his part. The court held that if the defect was not caused by poor maintenance, D was entitled to an acquittal — even for this strict liability offence.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Even strict liability offences require a voluntary act. A mechanical failure outside D's control can negate the actus reus.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Broome v Perkins (1987) / AG's Ref (No 2 of 1992)</span>
+      <span class="badge badge-automatism">Automatism</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In both cases the driver's mind was not fully conscious due to matters outside their control — hypoglycaemia in the former, a trance-like state from staring at motorway lane lines in the latter. Both automatism defences failed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Automatism requires a <strong>complete loss of conscious control</strong>. Partial or reduced control (where D retains some ability to steer or react) is not enough.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Use these to make the "complete loss" point. They explain why automatism so rarely succeeds in driving cases.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Quick [1973]</span>
+      <span class="badge badge-automatism">Automatism</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">A diabetic psychiatric nurse took insulin, drank alcohol, and ate little food — a dangerous combination that induced hypoglycaemia (low blood sugar). In this state he attacked a patient. The trial judge ruled his defence was one of insanity, so D changed his plea to guilty. The Court of Appeal quashed his conviction: the hypoglycaemia was caused by the external administration of insulin, not an internal disease of the mind.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lawton LJ</div>
+        Automatism covers "a malfunctioning of the mind of transitory effect caused by the application to the body of some <strong>external factor</strong> such as violence, drugs, alcohol or hypnotic influences." This is the clearest statement of the internal/external test.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        <em>Quick</em> also introduces <strong>prior fault</strong>: a diabetic who knows the risks of mixing insulin with alcohol on an empty stomach may be denied the defence. Lawton LJ: "a self-induced incapacity will not excuse."
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Bailey [1983]</span>
+      <span class="badge badge-automatism">Automatism</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">Similar diabetic facts to Quick. The Court of Appeal clarified the prior fault rule: what matters is not what D <em>could reasonably have foreseen</em> but what D <em>actually foresaw</em>. Only if D actually foresaw that his failure to eat properly might make him aggressive and uncontrolled would a conviction be appropriate.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Prior fault is <strong>subjective</strong> for mens rea crimes — D must have actually foreseen the risk of becoming dangerous, not merely that a reasonable person would have foreseen it.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Hardie [1985]</span>
+      <span class="badge badge-automatism">Automatism</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D took Valium tablets (prescribed to his partner) during a relationship breakdown and later started a fire. He claimed he was unaware of what he was doing. The Court of Appeal held that voluntary consumption of a drug <em>not known</em> to produce unpredictable or aggressive behaviour could support a claim of automatism — and treated the case, in effect, as one of involuntary intoxication.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        The prior fault rule only bites where D knew (or should have known) the drug could cause dangerous, unpredictable behaviour. Valium is sedative, not disinhibiting — so D was not at fault in taking it.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Hardie bridges automatism and intoxication. Compare with <em>Lipman</em> (LSD — known to cause dangerous hallucinations) where the defence failed.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Lipman [1970]</span>
+      <span class="badge badge-automatism">Automatism</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D took LSD and hallucinated he was fighting snakes. He awoke to find his girlfriend dead — he had stuffed a sheet in her mouth during the trip. Charged with manslaughter, D's automatism defence failed: his condition was entirely self-induced by voluntary intoxication with a drug known to cause dangerous hallucinations.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Self-induced automatism through voluntary intoxication is no defence — at least for basic intent crimes like manslaughter. (Murder, as a specific intent crime, would have been different.)
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">T (1990) v Rabey (1978)</span>
+      <span class="badge badge-automatism">Automatism</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In <em>T</em>, the defendant acted in a dissociative state caused by post-traumatic stress following a rape — an <strong>external</strong> traumatic event — and could rely on automatism. In <em>Rabey</em>, the defendant's dissociative state arose from the ordinary emotional disappointment of rejection — treated as an <strong>internal</strong> cause — so the defence was insanity.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        A psychological blow from an extraordinary external trauma can ground automatism; the ordinary stresses of life (disappointment, rejection) are treated as internal and produce an insanity classification.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This pairing is the answer to Study Task 1(b). It shows the internal/external test extending beyond physical conditions into psychological triggers.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== PART 2: INSANITY ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part Two: Insanity</div>
+  <p class="section-intro">The M'Naghten rules date from 1843. The cases below show how courts have applied — and stretched — them ever since.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> Insanity in law is not the same as insanity in medicine. The courts have defined "disease of the mind" so broadly — using the internal/external test from <em>Kemp</em> — that conditions like epilepsy, sleepwalking, and hyperglycaemia all qualify. The result is that defendants who raise automatism sometimes find themselves reclassified as insane — with far more serious consequences.
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Kemp [1957]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D suffered from arteriosclerosis (hardening of the arteries), which restricted blood flow to the brain and caused a temporary lapse of consciousness during which he attacked his wife with a hammer. He pleaded automatism. Devlin J rejected this and ruled it was insanity.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Devlin J</div>
+        "Disease of the mind" is a legal, not medical, concept. The condition of the brain is irrelevant; what matters is whether the condition affected the mind so as to cause a defect of reason. A physical disease can be a "disease of the mind" if it affects mental functioning. This established the <strong>internal/external test</strong>.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        <em>Kemp</em> establishes the legal definition of disease of the mind. <em>Quick</em> then operationalises the internal/external distinction. Know both, but attribute the test correctly.
+      </div>
+    </div>
+  </div>
+
+  <div class="contrast-box">
+    <h3>The Diabetes Paradox: Quick v Hennessy</h3>
+    <div class="contrast-grid">
+      <div class="contrast-col left">
+        <div class="col-label">Quick [1973] → Automatism</div>
+        <div class="col-case">Hypoglycaemia</div>
+        <div class="col-desc">Low blood sugar caused by taking insulin (external trigger). Result: simple automatism — unqualified acquittal.</div>
+      </div>
+      <div class="contrast-col right">
+        <div class="col-label">Hennessy [1989] → Insanity</div>
+        <div class="col-case">Hyperglycaemia</div>
+        <div class="col-desc">High blood sugar caused by failing to take insulin (internal cause — the diabetes itself). Result: insanity verdict.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Sullivan [1984]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D suffered an epileptic seizure during which he injured someone. He pleaded automatism. The House of Lords held that epilepsy is an internal condition — a disease of the mind — and so the defence was insanity, not automatism. D changed his plea to guilty rather than accept the insanity verdict.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Epilepsy, despite being a recognised neurological condition with no psychiatric dimension, is legally a "disease of the mind" because it is internally caused. The result shocked medical opinion.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Burgess [1991]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D attacked a woman while sleepwalking. He pleaded automatism — sleepwalking being the classic textbook example of automatism. The Court of Appeal rejected this: sleepwalking stems from an internal condition and is therefore insanity. The traditional example had been overturned.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Sleepwalking is insanity, not automatism, when it arises from an internal susceptibility. This is the clearest illustration of the law departing from common sense and medical understanding.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This case is a gift for criticism questions. Sleepwalking was the <em>paradigm example</em> of automatism — and the law reversed it.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Loake v CPS [2017]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D sent a very large number of text messages to her estranged husband and was convicted of harassment under s.2 Protection from Harassment Act 1997. The Crown Court ruled insanity was unavailable because the offence did not require proof she knew her conduct was wrongful. Her further appeal succeeded.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Insanity is available for <strong>all</strong> crimes, including strict liability and objective fault offences. Like automatism, it is not simply a denial of mens rea — it denies <em>responsibility</em>. D may know what she is doing but, through a defect of reason, not understand its nature and quality or that it is wrong.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Windle [1952]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D killed his suicidal wife at her request, believing in his mentally disordered state that it was morally right. When arrested, he said "I suppose they will hang me for this" — signalling he knew it was legally wrong. The defence of insanity failed.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Second Limb of M'Naghten</div>
+        The insanity defence requires D not to know that what they were doing was <strong>legally</strong> wrong. Moral belief that an act is right does not suffice if D knew it was legally wrong.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">R v Keal [2022]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">K was convicted of three counts of attempted murder against his parents and grandmother. Supported by psychiatrists, he argued he was insane and deluded, and that insanity should be available to a defendant who knew his act was wrong but believed himself <em>compelled</em> by delusion to perform it. The Court of Appeal rejected this, following <em>Windle</em>.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Knowing an act is legally or morally wrong defeats insanity, even where the defendant felt compelled by delusion to act. Any change is for Parliament. Such a defendant's condition can only support <strong>diminished responsibility</strong>, not insanity.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        <em>Keal</em> is the modern authority pairing with <em>Windle</em> — cite them together. It confirms the M'Naghten rules contain no "irresistible impulse" limb.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">R v Oye [2013]</span>
+      <span class="badge badge-insanity">Insanity</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D attacked police officers under the insane delusion that they were evil spirits. He claimed self-defence. The Court of Appeal rejected self-defence — the correct defence was insanity. Assuming his delusion to be true, he would have been justified in defending himself against evil spirits.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — M'Naghten on Insane Delusions</div>
+        An insane delusion supports the insanity defence only if, assuming the delusion were true, D's conduct would have been legally justified or excused.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== PART 3: INTOXICATION ===================== -->
+<div class="section-container">
+  <div class="section-heading">Part Three: Intoxication</div>
+  <p class="section-intro">Intoxication does not excuse. It is "more like an anti-defence" — it only ever works by providing evidence that D lacked the mens rea, and even then only in limited circumstances.</p>
+
+  <div class="narrative">
+    <strong>The story:</strong> The courts refused to allow intoxication as a general excuse — that would be socially disastrous. Instead they built a compromise. The first question is always: did the intoxication <em>prevent D forming mens rea</em>, or merely <em>disinhibit</em> them? If it only disinhibited, D is still guilty — a drunken intent is still an intent. If it did prevent mens rea, the next questions are whether the intoxication was voluntary, and whether the crime is one of basic or specific intent.
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">DPP v Beard [1920]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D, drunk, raped a young girl who died of suffocation when he covered her mouth. His murder conviction was reduced to manslaughter. Lord Birkenhead set out the foundational framework.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — Lord Birkenhead</div>
+        Where a <strong>specific intent</strong> is an essential element, evidence of drunkenness rendering D incapable of forming that intent must be considered. If so drunk he could not form the intent to kill or cause GBH, he cannot be convicted of murder — but he remains guilty of manslaughter (a basic intent crime).
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        <em>Beard</em> is the starting point for specific intent + voluntary intoxication. Use it for theft, murder, s.18 GBH — anywhere specific intent is required.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">DPP v Majewski [1977]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D, heavily intoxicated on drink and drugs, attacked a publican and police officers, claiming no recollection. The House of Lords held that voluntary intoxication is no defence to basic intent offences: getting drunk is itself a reckless course of conduct, and that recklessness supplies the mens rea.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        For <strong>basic intent</strong> offences (assault, battery, s.20, manslaughter, criminal damage), voluntary intoxication is no defence — the recklessness in getting drunk supplies the required mens rea. For specific intent offences, it may negate mens rea.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        The basic/specific intent distinction is the most important rule in intoxication. Basic = Majewski blocks you. Specific = Beard may help. Know both by name. Majewski also supplies the definition of voluntary intoxication.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Sheehan and Moore (1974) / R v Aidid [2021]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In <em>Aidid</em>, D killed V after an argument following heavy drinking. The Court of Appeal approved the classic line from <em>Sheehan and Moore</em> in dismissing the appeal.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        "A drunken intent is nevertheless an intent." The mere fact that D acted as he would not have done sober does not assist him, <em>provided the necessary intent was present</em>. This is the source of the rule that you must always ask first: did intoxication prevent mens rea, or just disinhibit?
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Kingston [1995]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D was secretly drugged by X, who then encouraged him to sexually assault an underage boy so X could photograph it for blackmail. D was convicted of indecent assault. He argued his intoxication was involuntary and that he would not have offended if sober. The House of Lords upheld the conviction.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Even <strong>involuntary</strong> intoxication is no defence where it merely <em>disinhibited</em> D rather than preventing him forming mens rea. D knew what he was doing and intended it — "a drugged intent is still an intent." There is no defence that another's deceit unwittingly induced an offence D would not otherwise have committed.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        This is the crucial qualifier on involuntary intoxication. Involuntary intoxication only helps if it actually negated mens rea — not if D still formed the intent while disinhibited.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Blakely and Sutton v DPP [1991]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D laced B's soft drink with alcohol. B, unaware, drove home, was stopped by police, and was convicted of driving with excess alcohol. B's lack of awareness was no answer to the charge.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        Involuntary intoxication is <strong>no defence to a strict liability offence</strong> (here, drink-driving), because such offences require no proof of fault. Intoxication only ever assists by negating a mens rea the prosecution must prove.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Correction / Exam Tip</div>
+        This case is often misremembered as authority that involuntary intoxication negates mens rea generally — it is not. It illustrates the <em>opposite</em>: where the offence is strict liability, even genuine involuntary intoxication does not help. For an offence requiring mens rea (e.g. criminal damage), the point that involuntary intoxication <em>can</em> be raised rests on the general principle, not on this case.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">AG for Northern Ireland v Gallagher [1963]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D decided to kill his wife, then drank a bottle of whiskey to give himself the courage to do so, and killed her. He sought to rely on his intoxication to negate the specific intent for murder. The House of Lords upheld his murder conviction.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle — "Dutch Courage"</div>
+        Where D forms the intent to commit a specific intent crime <em>before</em> becoming intoxicated, and drinks to steel himself, he cannot rely on the intoxication. It is not necessary to prove he had the intent at the moment of the act.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Gallagher is also an exception to the coincidence rule (mens rea and actus reus need not coincide in time) — see Study Task 3.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">O'Grady [1987] / O'Connor [1991]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">In <em>O'Grady</em>, D killed a friend after a day's drinking, wrongly believing on waking that V was attacking him. The Court of Appeal held self-defence could not be relied upon where the mistake as to the need for (or degree of) force was caused by voluntary intoxication. <em>O'Connor</em> applied this even to the specific intent crime of murder.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        A mistaken belief as to the need for self-defence cannot be relied upon if it was caused by voluntary intoxication. Now codified in <strong>s.76(4)(b) Criminal Justice and Immigration Act 2008</strong>. Note the split: intoxication may negate the <em>mens rea</em> of the crime, but cannot found the <em>self-defence</em> mistake.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-name">Jaggard v Dickinson [1980]</span>
+      <span class="badge badge-intox">Intoxication</span>
+    </div>
+    <div class="case-body">
+      <p class="case-facts">D, drunk and stranded, broke into what she thought was her friend's house, believing she would have consent. She chose the wrong house. Charged with criminal damage, she relied on s.5(2)(a) Criminal Damage Act 1971 (honest belief in the owner's consent). Her defence succeeded.</p>
+      <div class="case-principle">
+        <div class="principle-label">Legal Principle</div>
+        An <strong>intoxicated honest belief</strong> in the owner's consent is a lawful excuse under s.5(2)(a) CDA 1971. The statute requires only that the belief be honestly held — not reasonable. An anomalous exception, since intoxication here supports a defence.
+      </div>
+      <div class="exam-tip">
+        <div class="tip-label">Exam Tip</div>
+        Doubted in <em>Magee v CPS [2014]</em>. Flag it as anomalous and inconsistent with <em>O'Connor</em> — good material for a critical essay point.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Summary -->
+<div class="section-container">
+  <div class="section-heading">Quick Reference: The Key Rules</div>
+
+  <div class="narrative" style="margin-top:1rem;">
+    <strong>Automatism:</strong> Requires complete loss of voluntary control (Broome v Perkins). External trigger = automatism (Quick); internal cause = insanity (Kemp, Sullivan, Burgess, Hennessy). Psychological triggers split the same way (T v Rabey). Prior fault may deny the defence (Bailey — subjective; Hardie — drug not known to be dangerous). Self-induced intoxication producing automatism = no defence for basic intent (Lipman).<br><br>
+    <strong>Insanity:</strong> Disease of the mind is a legal concept (Kemp). Internal/external test separates insanity from automatism (Quick v Hennessy). Available to all crimes — it denies responsibility, not just mens rea (Loake). D must not know the nature/quality of the act OR not know it is legally wrong (M'Naghten; Windle; Keal — compulsion is not enough). Insane delusion only helps if, assuming it true, D's act would be justified (Oye).<br><br>
+    <strong>Intoxication:</strong> First ask — did it prevent mens rea or merely disinhibit? Disinhibition is no defence, even if involuntary (Kingston; "a drunken intent is still an intent" — Sheehan and Moore / Aidid). If it negated mens rea: voluntary + specific intent may help (Beard); voluntary + basic intent does not (Majewski). Involuntary intoxication can negate mens rea for a mens rea crime, but is no help against strict liability (Blakely and Sutton). Dutch courage cannot be relied on (Gallagher). Intoxicated mistake cannot found self-defence (O'Grady, O'Connor; s.76(4)(b) CJIA 2008) — but an intoxicated honest belief in consent can excuse criminal damage (Jaggard v Dickinson, though doubted in Magee).
+  </div>
+</div>
+
+<div class="footer">
+  Cases selected from LA1010 Criminal Law, Topic 10 — Defences 1: Failure of Proof. For educational purposes only.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Criminal Harm Ladder — LA1010</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --parchment: #f5f0e8;
+    --border: #d4cfc4;
+    --muted: #6b6b7b;
+    --card-bg: #fffdf8;
+    --gold: #b8860b;
+    --c1: #2e6b4f;
+    --c2: #4a7a8a;
+    --c3: #7a5c9e;
+    --c4: #9e3a5c;
+    --c5a: #c4621a;
+    --c5b: #a84e10;
+    --c5c: #8c3a08;
+    --c6: #8b2332;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .page-header p {
+    font-size: 0.88rem;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* consent legend */
+  .legend {
+    max-width: 680px;
+    margin: 1.8rem auto 0;
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 1.5rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .legend-pip {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .pip-yes   { background: #2e6b4f; }
+  .pip-no    { background: #8b2332; }
+  .pip-excep { background: #856404; }
+
+  /* ladder spine */
+  .ladder-wrap {
+    max-width: 680px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+    position: relative;
+  }
+
+  .spine {
+    position: absolute;
+    left: calc(1.5rem + 28px);
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom,
+      var(--c6)  0%,
+      var(--c5a) 30%,
+      var(--c5c) 48%,
+      var(--c4)  60%,
+      var(--c3)  72%,
+      var(--c2)  84%,
+      var(--c1)  100%
+    );
+    z-index: 0;
+  }
+
+  .dir-label {
+    text-align: center;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0.4rem 0 0.8rem;
+  }
+
+  /* rung */
+  .rung {
+    display: flex;
+    gap: 1.1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .rung:nth-child(2)  { animation-delay: 0.05s; }
+  .rung:nth-child(3)  { animation-delay: 0.10s; }
+  .rung:nth-child(4)  { animation-delay: 0.12s; }
+  .rung:nth-child(5)  { animation-delay: 0.14s; }
+  .rung:nth-child(6)  { animation-delay: 0.16s; }
+  .rung:nth-child(7)  { animation-delay: 0.18s; }
+  .rung:nth-child(8)  { animation-delay: 0.20s; }
+  .rung:nth-child(9)  { animation-delay: 0.22s; }
+
+  .rung-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.85rem;
+    flex-shrink: 0;
+    width: 56px;
+  }
+
+  .rung-dot {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    flex-shrink: 0;
+  }
+
+  /* sub-rung dot — smaller, indented */
+  .rung.sub .rung-marker {
+    padding-left: 10px;
+  }
+
+  .rung.sub .rung-dot {
+    width: 34px; height: 34px;
+    font-size: 0.82rem;
+  }
+
+  .rung-card {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .rung.sub .rung-card {
+    background: #fdfbf6;
+    border-radius: 6px;
+  }
+
+  .rung-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+  }
+
+  .rung-offence {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rung.sub .rung-offence {
+    font-size: 1.05rem;
+  }
+
+  .rung-section {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: white;
+  }
+
+  .rung-harm {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.55rem;
+    line-height: 1.5;
+  }
+
+  /* consent tags */
+  .tags { margin-bottom: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .tag-yes   { background: #d4edda; color: #2e6b4f; }
+  .tag-no    { background: #f8d7da; color: #8b2332; }
+  .tag-excep { background: #fff3cd; color: #856404; }
+
+  /* cases block */
+  .cases {
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.2rem;
+    line-height: 1.6;
+  }
+
+  .cases-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .cases em { font-style: italic; color: var(--ink); }
+
+  /* exceptions block */
+  .excep-block {
+    background: #fffdf4;
+    border: 1px solid #e8ddb5;
+    border-radius: 5px;
+    padding: 0.6rem 0.8rem;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .excep-block-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: #856404;
+    margin-bottom: 0.3rem;
+  }
+
+  .excep-block ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .excep-block ul li {
+    padding: 0.15rem 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .excep-block ul li::before {
+    content: '→ ';
+    color: #856404;
+    font-weight: 600;
+  }
+
+  .excep-block ul li em { font-style: italic; color: var(--ink); }
+
+  /* manslaughter group label */
+  .group-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: white;
+    background: var(--c5a);
+    border-radius: 5px;
+    padding: 4px 12px;
+    margin-bottom: 0.4rem;
+    display: inline-block;
+    margin-left: calc(56px + 1.1rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* colour theming helpers */
+  .c1 .rung-dot, .c1 .rung-section { background: var(--c1); }
+  .c1 .rung-card { border-left-color: var(--c1); }
+
+  .c2 .rung-dot, .c2 .rung-section { background: var(--c2); }
+  .c2 .rung-card { border-left-color: var(--c2); }
+
+  .c3 .rung-dot, .c3 .rung-section { background: var(--c3); }
+  .c3 .rung-card { border-left-color: var(--c3); }
+
+  .c4 .rung-dot, .c4 .rung-section { background: var(--c4); }
+  .c4 .rung-card { border-left-color: var(--c4); }
+
+  .c5a .rung-dot, .c5a .rung-section { background: var(--c5a); }
+  .c5a .rung-card { border-left-color: var(--c5a); }
+
+  .c5b .rung-dot, .c5b .rung-section { background: var(--c5b); }
+  .c5b .rung-card { border-left-color: var(--c5b); }
+
+  .c5c .rung-dot, .c5c .rung-section { background: var(--c5c); }
+  .c5c .rung-card { border-left-color: var(--c5c); }
+
+  .c6 .rung-dot, .c6 .rung-section { background: var(--c6); }
+  .c6 .rung-card { border-left-color: var(--c6); }
+
+  @media (max-width: 560px) {
+    .rung-offence { font-size: 1rem; }
+    .rung-dot { width: 36px; height: 36px; font-size: 0.85rem; }
+    .rung-marker { width: 46px; }
+    .spine { left: calc(1.5rem + 22px); }
+    .group-label { margin-left: calc(46px + 1.1rem); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>The Criminal Harm Ladder</h1>
+  <p>Offences · Consent · Key Cases — LA1010 Criminal Law</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-pip pip-yes"></div> Consent is a full defence</div>
+  <div class="legend-item"><div class="legend-pip pip-no"></div> Consent no defence</div>
+  <div class="legend-item"><div class="legend-pip pip-excep"></div> Exceptions apply</div>
+</div>
+
+<div class="ladder-wrap">
+  <div class="spine"></div>
+  <div class="dir-label">▲ Increasing gravity</div>
+
+  <!-- ══ MURDER ══ -->
+  <div class="rung c6">
+    <div class="rung-marker"><div class="rung-dot">M</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Murder</span>
+        <span class="rung-section">Common Law</span>
+      </div>
+      <div class="rung-harm">Unlawful killing + intention to kill or cause GBH. Maximum: mandatory life imprisonment.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent never a defence</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Mens rea — direct or oblique intention: <em>Moloney [1985]</em>, <em>Woollin [1998]</em>;
+        GBH rule (intent to cause GBH suffices): <em>Vickers [1957]</em>;
+        Malice aforethought defined: <em>R v R (1991)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MANSLAUGHTER GROUP ══ -->
+  <div class="group-label">Manslaughter — three forms</div>
+
+  <!-- Unlawful Act -->
+  <div class="rung sub c5a">
+    <div class="rung-marker"><div class="rung-dot">UAM</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Unlawful Act (Constructive) Manslaughter</span>
+        <span class="rung-section">Common Law</span>
+      </div>
+      <div class="rung-harm">Death caused by an unlawful and objectively dangerous act. No need to foresee death — only that the act was dangerous.</div>
+      <div class="tags">
+        <span class="tag tag-excep">Consent at base level is critical</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Dangerous act test (sober bystander): <em>Church [1966]</em>;
+        Drug supply can qualify: <em>Kennedy (No 2) [2007]</em>;
+        <strong>Consent point</strong> — no unlawful battery at base → no manslaughter: <em>Slingsby (1995)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gross Negligence -->
+  <div class="rung sub c5b">
+    <div class="rung-marker"><div class="rung-dot">GNM</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Gross Negligence Manslaughter</span>
+        <span class="rung-section">Common Law</span>
+      </div>
+      <div class="rung-harm">Death caused by a duty of care breached so grossly that it deserves criminal punishment. No unlawful act required.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent not a defence</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Leading authority — four-stage test: <em>Adomako [1994]</em>;
+        Duty of care in omissions context: <em>Evans [2009]</em>, <em>Pittwood (1902)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reckless -->
+  <div class="rung sub c5c">
+    <div class="rung-marker"><div class="rung-dot">RM</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Subjective Reckless Manslaughter</span>
+        <span class="rung-section">Common Law</span>
+      </div>
+      <div class="rung-harm">Death caused by conscious disregard of an obvious risk of death or serious injury. Rare in practice — often absorbed into gross negligence manslaughter.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent not a defence</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Subjective recklessness standard: <em>R v G [2003]</em>;
+        Overlap with gross negligence acknowledged in <em>Adomako</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S.18 ══ -->
+  <div class="rung c4">
+    <div class="rung-marker"><div class="rung-dot">18</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Wounding / GBH with Intent</span>
+        <span class="rung-section">s.18 OAPA 1861</span>
+      </div>
+      <div class="rung-harm">Really serious harm or wounding + specific intent to cause GBH or resist arrest. Maximum: life imprisonment.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent no defence</span>
+        <span class="tag tag-excep">Exceptions: surgery, boxing</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Specific intent distinguishes from s.20 — jury not normally given <em>Woollin</em> direction: <em>Belfon [1976]</em>, <em>Purcell (1986)</em>;
+        Alternative verdict under s.20 available: <em>Mandair [1994]</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S.20 ══ -->
+  <div class="rung c3">
+    <div class="rung-marker"><div class="rung-dot">20</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Malicious Wounding / GBH</span>
+        <span class="rung-section">s.20 OAPA 1861</span>
+      </div>
+      <div class="rung-harm">Really serious harm or wounding — intention or recklessness as to <em>some</em> harm (not necessarily serious). Maximum: 5 years.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent no defence</span>
+        <span class="tag tag-excep">Exceptions: surgery, boxing, contact sports</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Wound = break in both skin layers (dermis + epidermis): <em>Eisenhower [1984]</em>;
+        GBH = really serious harm, age/fitness of V relevant: <em>Bollom [2003]</em>;
+        Psychiatric injury qualifies: <em>Burstow [1997]</em>;
+        STD transmission qualifies: <em>Dica [2004]</em>;
+        Mens rea — foresight of <em>some</em> harm only: <em>Mowatt [1968]</em>, <em>Parmenter [1991]</em>;
+        Inflict ≈ cause (Clarence disapproved): <em>Burstow [1997]</em>
+      </div>
+      <div class="excep-block">
+        <div class="excep-block-label">Consent exceptions at this level</div>
+        <ul>
+          <li>Boxing / combat sports (deliberate harm — publicly privileged): <em>Brown [1994]</em></li>
+          <li>Surgery with informed consent: <em>Re J (circumcision) [2000]</em></li>
+          <li>STD — informed consent effective: <em>Konzani [2005]</em></li>
+          <li>NOT sexual gratification: <em>Brown [1994]</em>; s.71 Domestic Abuse Act 2021</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S.47 ══ -->
+  <div class="rung c2">
+    <div class="rung-marker"><div class="rung-dot">47</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Assault Occasioning ABH</span>
+        <span class="rung-section">s.47 OAPA 1861</span>
+      </div>
+      <div class="rung-harm">More than trivial harm — not permanent but not transient. Mens rea = intent/recklessness as to the assault only, not the harm. Maximum: 5 years.</div>
+      <div class="tags">
+        <span class="tag tag-no">Consent no defence (deliberate harm)</span>
+        <span class="tag tag-excep">Exceptions: sports, horseplay, surgery, incidental sexual harm</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases</div>
+        Mens rea goes to assault, not harm: <em>Roberts (1972)</em>, <em>Savage [1992]</em>;
+        ABH defined (not trivial): <em>Donovan [1934]</em>;
+        Psychiatric injury = ABH (recognised illness required): <em>Chan Fook [1994]</em>;
+        Hair cutting = ABH: <em>DPP v Smith [2006]</em>;
+        Causation — reasonably foreseeable reaction not novus actus: <em>Roberts (1972)</em>
+      </div>
+      <div class="excep-block">
+        <div class="excep-block-label">Consent exceptions at this level</div>
+        <ul>
+          <li>Contact sports — incidental injuries: <em>Barnes [2004]</em></li>
+          <li>Horseplay — incidental harm, belief in consent: <em>Jones (1986)</em>, <em>Aitken (1992)</em></li>
+          <li>Incidental harm during consensual sex: <em>Slingsby (1995)</em></li>
+          <li>Tattooing / piercing (reasonable): <em>Wilson [1997]</em></li>
+          <li>NOT body modification beyond tattooing: <em>BM [2018]</em></li>
+          <li>NOT consensual fighting: <em>AG's Reference No 6 [1981]</em></li>
+          <li>NOT sexual gratification: s.71 Domestic Abuse Act 2021</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ COMMON ASSAULT ══ -->
+  <div class="rung c1">
+    <div class="rung-marker"><div class="rung-dot">CA</div></div>
+    <div class="rung-card">
+      <div class="rung-top">
+        <span class="rung-offence">Common Assault / Battery</span>
+        <span class="rung-section">s.39 CJA 1988</span>
+      </div>
+      <div class="rung-harm">No injury required. Assault (psychic) = apprehension of immediate unlawful force. Battery = any unlawful application of force, however slight. Maximum: 6 months.</div>
+      <div class="tags">
+        <span class="tag tag-yes">Consent is a full defence</span>
+      </div>
+      <div class="cases">
+        <div class="cases-label">Key Cases — Assault (Psychic)</div>
+        Words alone / silent calls can suffice: <em>Ireland [1998]</em>;
+        Threatening letters: <em>Constanza [1997]</em>;
+        Immediacy relaxed — fear of potential violence: <em>Smith v Chief Constable of Woking (1983)</em>;
+        Apprehension ≠ fear: <em>Savage and Parmenter [1992]</em>
+      </div>
+      <div class="cases" style="margin-top:0.5rem;">
+        <div class="cases-label">Key Cases — Battery</div>
+        Continuing act doctrine: <em>Fagan v MPC [1968]</em>;
+        Indirect force sufficient: <em>Haystead [2000]</em>, <em>Mitchell [1983]</em>;
+        Everyday contact not battery: <em>Collins v Wilcock [1984]</em>, <em>Donnelly v Jackman [1970]</em>;
+        Mens rea = intent/recklessness as to contact, not harm: <em>Venna [1975]</em>
+      </div>
+      <div class="excep-block">
+        <div class="excep-block-label">Vitiating consent</div>
+        <ul>
+          <li>Deception as to identity: <em>Melin [2019]</em></li>
+          <li>Deception as to nature of act: <em>Tabassum [2000]</em></li>
+          <li>Status alone insufficient to vitiate: <em>Richardson [1999]</em></li>
+          <li>STD — uninformed consent vitiated: <em>Dica [2004]</em>; informed = effective: <em>Konzani [2005]</em></li>
+          <li>Minors / lack of capacity — apparent consent ineffective: <em>Burrell v Harmer [1967]</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="dir-label">▼ Decreasing gravity</div>
+</div>
+
+</body>
+</html>
